@@ -47,6 +47,7 @@
     const resetProgressButton = document.querySelector("#reset-course-progress");
     const character = $("#lesson-character");
     const stage = document.querySelector(".lesson-stage");
+    const sceneArt = $("#lesson-scene-art");
     const success = $("#lesson-success");
     const successScrim = $("#lesson-success-scrim");
     const successReplay = $("#success-replay");
@@ -121,15 +122,83 @@
       { module: 2, kind: "creative", name: "Baile de la marimba", title: "Crea una coreografía", objective: "Crea un baile de al menos cinco bloques con dos giros, dos avances y una pausa.", target: "Programa un baile con ritmo, giros y una pausa.", blocks: ["forward", "right", "left", "wait"], creative: true, requirements: { minLength: 5, required: ["forward", "wait"], minMoves: 2, turns: 2 }, hint: "Haz que la pausa sea el momento de congelarse. Cambia el orden de los giros para crear un baile diferente.", guide: [{ icon: "🎶", title: "Escoge el ritmo", text: "La marimba marca cinco momentos: dos caminatas, dos giros y una pausa de estatua." }, { icon: "💃", title: "Inventa una figura", text: "Puedes girar a la izquierda, a la derecha o combinar ambos. Elige un orden que se sienta como un baile." }, { icon: "🎉", title: "Estrena tu coreografía", text: "Comprueba que tienes cinco bloques, dos giros, dos movimientos y Esperar. Luego ejecuta tu presentación." }] },
       { module: 2, kind: "open", name: "La gran expedición", title: "Rescata la estrella", objective: "Diseña una expedición de al menos seis bloques con cuatro movimientos, dos giros y una pausa.", target: "Crea una expedición de 6 bloques para rescatar la estrella.", blocks: ["forward", "backward", "right", "left", "wait"], open: true, requirements: { minLength: 6, minMoves: 4, turns: 2, required: ["wait"] }, hint: "Planea una salida, dos cambios de dirección, una pausa para mirar el mapa y el regreso.", guide: [{ icon: "⭐", title: "La última expedición", text: "La estrella está tras varios obstáculos. Antes de construir, imagina por dónde saldrás, girarás, esperarás y regresarás." }, { icon: "🧠", title: "Convierte el plan en código", text: "Usa al menos seis bloques: cuatro movimientos, dos giros y una pausa. Cada bloque debe tener un propósito." }, { icon: "🚀", title: "Rescata y explica", text: "Ejecuta la expedición y observa si el recorrido tiene sentido. Si puedes contar qué hace cada bloque, tu programa está listo." }] }
     ];
+    function sceneImageForMission(item) {
+      const text = [item.name, item.title, item.objective, item.target].join(" ").toLocaleLowerCase("es");
+      if (/\b(puente|r[ií]o|cruce)\b/.test(text)) return "Recursos/escena-rio-puente.svg";
+      if (/\bflor(?:es)?\b|\bjard[ií]n(?:es)?\b|\bceiba\b/.test(text)) return "Recursos/escena-flor.svg";
+      if (/\bhuellas?\b|\brastros?\b|\bsenderos?\b|\bcaminos?\b|\brutas?\b|\blaberintos?\b/.test(text)) return "Recursos/escena-huellas.svg";
+      return "Recursos/escena-selva.svg";
+    }
     const moduleInfo = {
       1: { name: "Fundamentos del movimiento", level: "Introductorio", focus: "Instrucciones, orden y movimiento", welcome: "Conocerás los bloques básicos, aprenderás a ordenar instrucciones y descubrirás cómo cada acción cambia el movimiento de Robotcito." },
-      2: { name: "Secuencias y control del tiempo", level: "Básico", focus: "Secuencias, pausas y ritmo", welcome: "Aprenderás a combinar varios pasos, corregir el orden de una secuencia y usar pausas para crear recorridos con ritmo." }
+      2: { name: "Secuencias y control del tiempo", level: "Básico", focus: "Secuencias, pausas y ritmo", welcome: "Aprenderás a combinar varios pasos, corregir el orden de una secuencia y usar pausas para crear recorridos con ritmo." },
+      3: { name: "Patrones y repeticiones", level: "Básico", focus: "Repetir acciones y reconocer patrones", icon: "🔁", welcome: "Descubrirás cuándo una acción o una pequeña secuencia se repite. Usa el bloque Repetir, agrega acciones dentro de él y elige cuántas veces debe ejecutarse." },
+      4: { name: "Dibujar con código", level: "Básico", focus: "Trazos, giros y figuras", icon: "🎨", welcome: "Tu personaje puede dibujar mientras se mueve. Prueba Avanzar y pintar, cambia de dirección y usa los bloques para dibujar un corazón o una estrella." },
+      5: { name: "Historias y mensajes", level: "Intermedio", focus: "Diálogos, pausas y escenas", icon: "💬", welcome: "Crea una escena combinando movimientos, pausas y mensajes. El bloque Decir muestra el texto que escribas mientras se ejecuta tu programa." },
+      6: { name: "Detectives de errores", level: "Intermedio", focus: "Probar, observar y corregir", icon: "🕵️", welcome: "Equivocarse es parte de programar. Ejecuta un programa con una falla, observa qué pasó y agrega, quita o reordena bloques para repararlo." },
+      7: { name: "Rutas y decisiones", level: "Intermedio", focus: "Planear y comparar caminos", icon: "🧭", welcome: "Compararás distintas rutas y elegirás una estrategia para cada reto. En estas misiones las decisiones son tuyas: el laboratorio todavía no tiene bloques Si/Entonces." },
+      8: { name: "Proyecto final: una aventura propia", level: "Proyecto", focus: "Planear, crear, probar y compartir", icon: "🏆", welcome: "Llegó el momento de crear algo tuyo. Combina movimientos, repeticiones, dibujos y mensajes; después prueba tu programa, corrígelo y cuéntanos qué hace." }
     };
+    function addCourseMission(module, kind, name, title, objective, target, blocks, hint, guide, details) {
+      const item = Object.assign({
+        module: module,
+        kind: kind,
+        name: name,
+        title: title,
+        objective: objective,
+        target: target,
+        blocks: blocks,
+        hint: hint,
+        guide: [
+          { icon: guide[0], title: guide[1], text: guide[2] },
+          { icon: guide[3], title: guide[4], text: guide[5] },
+          { icon: guide[6], title: guide[7], text: guide[8] }
+        ]
+      }, details || {});
+      missions.push(item);
+    }
+
+    addCourseMission(3, "guided", "La vuelta de Robotcito", "Repite el recorrido", "Usa Repetir para avanzar dos veces sin añadir dos bloques Avanzar separados.", "Repite Avanzar 2 veces.", ["loop", "forward"], "Toca el bloque Repetir para seleccionarlo y luego toca Avanzar para colocarlo dentro.", ["🔁", "Encuentra lo que se repite", "El personaje necesita avanzar varias veces por el mismo sendero."], ["🧩", "Arma el bloque", "Añade Repetir, selecciónalo y agrega Avanzar dentro. La cantidad de repeticiones empieza en 2."], ["▶️", "Mira el patrón", "Ejecuta y observa cómo una sola instrucción dentro del bloque ocurre más de una vez."], { sequence: ["forward", "forward"], requirements: { hasLoop: true } });
+    addCourseMission(3, "comprehension", "El patrón del sendero", "Repite una pequeña secuencia", "Repite la secuencia Avanzar y girar a la derecha dos veces.", "Avanza y gira a la derecha; repite ese patrón.", ["loop", "forward", "right"], "Las instrucciones dentro de Repetir se ejecutan juntas en el mismo orden cada vez.", ["🐾", "Lee el patrón", "Cada vuelta del sendero tiene dos acciones: caminar y doblar."], ["📦", "Agrupa las acciones", "Coloca Avanzar y Girar derecha dentro del mismo bloque Repetir."], ["🔍", "Predice antes de ejecutar", "Imagina qué harán las dos acciones durante la primera vuelta y durante la segunda."], { sequence: ["forward", "right", "forward", "right"], requirements: { hasLoop: true } });
+    addCourseMission(3, "error", "El eco desordenado", "Repara el patrón", "Corrige el orden dentro de Repetir para que en cada vuelta avance antes de girar.", "Ordena el bloque: Avanzar, luego Girar derecha.", ["loop", "forward", "right"], "El giro está antes del avance. Puedes mover los bloques dentro del contenedor con las flechas.", ["🕵️", "Investiga el programa", "El sendero repite dos acciones, pero están en un orden que cambia el recorrido."], ["↕️", "Reordena dentro del bloque", "Usa las flechas de cada acción para mover Avanzar antes de Girar derecha."], ["🧪", "Comprueba la reparación", "Ejecuta el programa y confirma que cada vuelta siga el mismo patrón."], { sequence: ["forward", "right", "forward", "right"], requirements: { hasLoop: true }, initialSequence: [{ type: "loop", repetitions: 2, children: ["right", "forward"] }] });
+    addCourseMission(3, "creative", "La danza repetida", "Inventa un patrón", "Crea un patrón dentro de Repetir con al menos dos movimientos y un giro.", "Programa un patrón que se repita al menos dos veces.", ["loop", "forward", "backward", "right", "left"], "Prueba diferentes órdenes dentro del bloque. El patrón debe incluir movimiento y giro.", ["🎶", "Imagina el baile", "Un patrón puede ser corto, pero cada vuelta debe tener un propósito."], ["🧩", "Elige tus pasos", "Pon al menos dos movimientos y un giro dentro de Repetir."], ["✨", "Hazlo tuyo", "Cambia el orden o la cantidad de repeticiones para crear otro baile."], { creative: true, requirements: { minLength: 6, minMoves: 4, turns: 2, hasLoop: true } });
+    addCourseMission(3, "open", "El camino de las huellas", "Construye un sendero repetido", "Diseña una ruta con un bloque Repetir, al menos dos movimientos y un giro.", "Crea una ruta con acciones dentro de Repetir.", ["loop", "forward", "backward", "right", "left"], "Planea una secuencia pequeña, colócala dentro de Repetir y observa cómo cambia el recorrido.", ["🗺️", "Planea el sendero", "Piensa qué tramo conviene repetir y dónde debe ir el giro."], ["🔁", "Programa la repetición", "Agrega varias acciones al bloque Repetir; puedes cambiar cuántas veces se repite."], ["🏁", "Prueba otra idea", "Si el recorrido no se parece a tu plan, edita el patrón y vuelve a ejecutar."], { open: true, requirements: { minLength: 6, minMoves: 4, turns: 2, hasLoop: true } });
+
+    addCourseMission(4, "guided", "La línea de colores", "Dibuja un trazo", "Usa Avanzar y pintar para dejar una línea mientras tu personaje se mueve.", "Dibuja una línea con Avanzar y pintar.", ["forwardPaint"], "El bloque Avanzar y pintar mueve al personaje y deja un trazo detrás.", ["🖍️", "Mira el lienzo", "El escenario es tu hoja. Tu personaje puede dibujar mientras avanza."], ["🎨", "Elige el bloque", "Añade Avanzar y pintar. En esta primera misión el trazo usa un valor sencillo."], ["▶️", "Sigue el trazo", "Ejecuta para ver cómo aparece una línea detrás del personaje."], { sequence: ["forwardPaint"] });
+    addCourseMission(4, "comprehension", "La esquina del río", "Dibuja y cambia de rumbo", "Dibuja dos trazos con un giro entre ellos.", "Pinta, gira a la derecha y vuelve a pintar.", ["forwardPaint", "right"], "El giro cambia la dirección del siguiente trazo; colócalo entre los dos bloques de pintura.", ["🌊", "Sigue el río", "El camino tiene una esquina: dibuja un tramo antes de girar y otro después."], ["↷", "Ordena los bloques", "Usa Avanzar y pintar, Girar derecha y Avanzar y pintar."], ["🧭", "Observa la esquina", "Fíjate en cómo el giro cambia la dirección del segundo trazo."], { sequence: ["forwardPaint", "right", "forwardPaint"] });
+    addCourseMission(4, "guided", "La estrella dibujada", "Traza una figura", "Usa el bloque Dibujar estrella para crear una figura en el escenario.", "Dibuja una estrella.", ["star"], "El bloque Dibujar estrella traza la figura automáticamente; puedes cambiar su tamaño.", ["⭐", "Elige una forma", "Hay bloques que dibujan figuras completas, además de los trazos que haces al moverte."], ["🧩", "Agrega la estrella", "Selecciona Dibujar estrella y ajusta el tamaño si lo deseas."], ["✨", "Mira cada línea", "Ejecuta y observa cómo se recorre el contorno de la figura."], { sequence: ["star"] });
+    addCourseMission(4, "creative", "El jardín dibujado", "Combina trazos y figuras", "Crea un dibujo que tenga al menos dos trazos y una figura.", "Usa Avanzar y pintar y dibuja un corazón o una estrella.", ["forwardPaint", "right", "left", "heart", "star"], "No hay un único dibujo correcto. Combina una figura con movimientos que dejen trazos.", ["🌷", "Planea tu dibujo", "Decide qué figura quieres destacar y dónde añadirás los trazos."], ["✏️", "Combina bloques", "Necesitas al menos dos bloques de movimiento y una figura."], ["🖼️", "Revisa tu creación", "Ejecuta, observa el resultado y cambia el orden si quieres contar otra historia."], { creative: true, requirements: { minLength: 3, minMoves: 2, hasShape: true } });
+    addCourseMission(4, "open", "El emblema de la aventura", "Crea un emblema propio", "Diseña una imagen con al menos una figura y dos acciones de dibujo o movimiento.", "Dibuja un emblema usando una figura y varios bloques.", ["forwardPaint", "forward", "backward", "right", "left", "heart", "star"], "Prueba el corazón y la estrella, o deja tus propios trazos con Avanzar y pintar.", ["🛡️", "Piensa en tu emblema", "Elige qué figura representará tu aventura."], ["🎨", "Construye la imagen", "Incluye un corazón o una estrella y agrega al menos dos acciones más."], ["🌟", "Ajusta los detalles", "Cambia el tamaño, el grosor o la ruta hasta que te guste."], { open: true, requirements: { minLength: 3, hasShape: true } });
+
+    addCourseMission(5, "guided", "El saludo del quetzal", "Escribe un diálogo", "Muestra un mensaje, espera un momento y después avanza.", "Di «¡Hola!»; espera y avanza.", ["say", "wait", "forward"], "Puedes editar el texto del bloque Decir. El mensaje aparecerá mientras se ejecuta el programa.", ["💬", "Un personaje puede hablar", "El bloque Decir muestra un mensaje en el escenario."], ["⌨️", "Escribe el saludo", "Agrega Decir, escribe un mensaje breve y añade Esperar y Avanzar."], ["🎬", "Mira la escena", "Al pulsar Ejecutar, el personaje dirá su mensaje y luego continuará."], { sequence: ["say", "wait", "forward"], requirements: { required: ["say", "wait"] } });
+    addCourseMission(5, "comprehension", "La receta narrada", "Cuenta los pasos", "Ordena un movimiento, un mensaje y una pausa para contar cómo preparas una receta.", "Avanza, cuenta un paso y haz una pausa.", ["forward", "say", "wait"], "Piensa qué ocurre primero en la escena y qué mensaje ayuda a entenderla.", ["🥣", "Prepara la historia", "Cada bloque puede ser una acción o una parte del relato."], ["🧩", "Ordena la secuencia", "Primero avanza, después muestra el mensaje y al final espera."], ["🎧", "Observa el ritmo", "La pausa ayuda a separar una parte de la historia de la siguiente."], { sequence: ["forward", "say", "wait"], requirements: { required: ["say", "wait"] } });
+    addCourseMission(5, "error", "El mensaje adelantado", "Repara la escena", "Corrige el programa para que el personaje llegue antes de decir su mensaje.", "Ordena: avanzar, esperar y decir.", ["forward", "say", "wait"], "El mensaje aparece antes de que el personaje llegue. Reordena las acciones.", ["🕵️", "Detecta qué no encaja", "La escena anuncia algo antes de que ocurra la acción principal."], ["↕️", "Cambia el orden", "Mueve Decir después de Avanzar y Esperar."], ["▶️", "Comprueba el diálogo", "Ejecuta para confirmar que el mensaje aparece en el momento correcto."], { sequence: ["forward", "wait", "say"], requirements: { required: ["say", "wait"] }, initialSequence: ["say", "forward", "wait"] });
+    addCourseMission(5, "creative", "La marimba cuenta", "Crea una escena con ritmo", "Crea una escena con al menos un mensaje, una pausa y dos movimientos.", "Combina Decir, Esperar y movimiento para contar una escena.", ["say", "wait", "forward", "backward", "right", "left"], "Cambia el mensaje y decide cuándo debe aparecer la pausa.", ["🎼", "Imagina la escena", "Un mensaje puede ser una invitación, una sorpresa o parte de un baile."], ["💬", "Escribe y organiza", "Incluye un mensaje, una pausa y al menos dos movimientos."], ["🎭", "Dale ritmo", "Prueba la secuencia y ajusta el momento del diálogo."], { creative: true, requirements: { minLength: 4, minMoves: 2, required: ["say", "wait"] } });
+    addCourseMission(5, "open", "Una historia en la selva", "Crea un cuento programado", "Programa una historia breve con dos mensajes, una pausa y varios movimientos.", "Cuenta una historia usando mensajes y acciones.", ["say", "wait", "forward", "backward", "right", "left"], "Escribe tus propios mensajes y úsalos para separar el inicio, el problema o el final.", ["📚", "Elige qué contar", "Tu historia puede ser una visita, una búsqueda o una celebración."], ["🧩", "Programa las escenas", "Incluye dos bloques Decir, una pausa y al menos dos movimientos."], ["🎤", "Preséntala", "Ejecuta el programa y lee la historia que aparece en el escenario."], { open: true, requirements: { minLength: 5, minMoves: 2, required: ["say", "wait"], minCount: { say: 2 } } });
+
+    addCourseMission(6, "error", "El cruce confuso", "Repara una ruta", "Reordena los bloques para avanzar hasta el cruce, girar y continuar.", "Avanza, gira a la derecha y avanza.", ["forward", "right"], "Lee los bloques de arriba abajo y busca qué acción ocurre antes de llegar al cruce.", ["🕵️", "Observa sin culparte", "Un programa con errores es una pista para aprender, no un fracaso."], ["🧭", "Busca el primer paso incorrecto", "El personaje debe acercarse al cruce antes de girar."], ["🛠️", "Prueba la reparación", "Reordena los bloques y ejecuta para revisar tu hipótesis."], { sequence: ["forward", "right", "forward"], initialSequence: ["right", "forward", "forward"] });
+    addCourseMission(6, "error", "La pausa misteriosa", "Encuentra el bloque fuera de lugar", "Corrige el orden para que la pausa ocurra después del giro.", "Avanza, gira, espera y vuelve a avanzar.", ["forward", "right", "wait"], "La pausa está antes del giro. Mueve Esperar al lugar donde debe ocurrir.", ["⏱️", "Mira el momento", "El programa se detiene antes de que el personaje llegue al punto indicado."], ["🔎", "Compara con el objetivo", "¿En qué momento debería aparecer la pausa?"], ["✅", "Confirma tu idea", "Reordena los bloques y ejecuta de nuevo."], { sequence: ["forward", "right", "wait", "forward"], initialSequence: ["wait", "forward", "right", "forward"] });
+    addCourseMission(6, "error", "El dibujo interrumpido", "Repara el trazo", "Ordena el programa para dibujar, girar y dibujar otra vez.", "Traza, gira y completa la segunda línea.", ["forwardPaint", "right"], "El segundo trazo está antes del giro. Coloca el giro entre las dos acciones de pintar.", ["🖍️", "Busca dónde se corta el dibujo", "El programa tiene todos los bloques necesarios, pero están desordenados."], ["↕️", "Reordena el trazo", "Organiza Avanzar y pintar, Girar derecha, Avanzar y pintar."], ["🎨", "Comprueba la figura", "Ejecuta y verifica que el segundo trazo salga en otra dirección."], { sequence: ["forwardPaint", "right", "forwardPaint"], initialSequence: ["forwardPaint", "forwardPaint", "right"] });
+    addCourseMission(6, "error", "El diálogo perdido", "Repara una historia", "Ordena las acciones para que el personaje avance antes de hablar.", "Avanza, espera y muestra el mensaje.", ["forward", "wait", "say"], "Decir está al principio. Muévelo después del movimiento y la pausa.", ["💬", "Escucha la escena", "El mensaje aparece antes de que el personaje llegue a su destino."], ["🧩", "Acomoda las acciones", "Piensa qué debe ocurrir antes de que el personaje hable."], ["▶️", "Ensaya la historia", "Ejecuta para revisar si el mensaje aparece en el momento correcto."], { sequence: ["forward", "wait", "say"], initialSequence: ["say", "forward", "wait"] });
+    addCourseMission(6, "creative", "Taller de reparaciones", "Encuentra más de una mejora", "Crea y prueba una ruta, detecta una instrucción que no ayude y mejora el programa.", "Programa, observa y mejora tu propia ruta.", ["forward", "backward", "right", "left", "wait"], "No hay una única solución. Explica qué cambiaste y qué efecto tuvo.", ["🧰", "Empieza con una idea", "Construye una ruta que puedas observar con claridad."], ["🧪", "Prueba con curiosidad", "Ejecuta y fíjate en una acción que quieras cambiar o quitar."], ["💡", "Cuenta tu hallazgo", "Haz una mejora y vuelve a ejecutar para comparar los resultados."], { creative: true, requirements: { minLength: 4, minMoves: 2, turns: 1 } });
+
+    addCourseMission(7, "guided", "Dos caminos", "Elige una ruta", "Compara dos rutas posibles y programa la que te parezca más clara.", "Elige una ruta con movimientos y un giro.", ["forward", "backward", "right", "left"], "En este reto eliges una secuencia; el programa ejecuta exactamente los bloques que coloques.", ["🧭", "Mira las alternativas", "Puedes llegar al mismo lugar siguiendo caminos distintos."], ["🗺️", "Elige con un plan", "Escoge movimientos y al menos un giro para representar tu ruta."], ["🔍", "Compara resultados", "Prueba otra secuencia y observa en qué cambia el recorrido."], { open: true, requirements: { minLength: 3, minMoves: 2, turns: 1 } });
+    addCourseMission(7, "comprehension", "El camino del guardián", "Planea antes de programar", "Construye una ruta de al menos cinco acciones con dos giros y una pausa para observar.", "Planea dos giros, varios movimientos y una pausa.", ["forward", "backward", "right", "left", "wait"], "Dibuja primero la ruta en el aire y luego traduce cada tramo y esquina a bloques.", ["🧠", "Haz un mapa mental", "Antes de programar, decide por dónde empieza y termina el recorrido."], ["⏱️", "Añade una pausa", "La pausa puede representar un momento para mirar el mapa."], ["▶️", "Revisa tu estrategia", "Ejecuta y decide si cambiarías algún giro o movimiento."], { open: true, requirements: { minLength: 5, minMoves: 3, turns: 2, required: ["wait"] } });
+    addCourseMission(7, "error", "La ruta que vuelve", "Corrige el rumbo", "Repara el orden de los giros para que la ruta cambie de dirección en los lugares correctos.", "Avanza, gira, avanza y gira de nuevo.", ["forward", "right", "left"], "Hay un giro antes de que el personaje avance. Comprueba el orden de cada esquina.", ["🧩", "Sigue la ruta", "Cada giro cambia hacia dónde se moverá el siguiente avance."], ["↕️", "Reordena y predice", "Coloca primero el avance y luego el giro correspondiente."], ["🧪", "Verifica el camino", "Prueba el programa y observa cómo cambia el rumbo."], { sequence: ["forward", "right", "forward", "left"], initialSequence: ["right", "forward", "left", "forward"] });
+    addCourseMission(7, "creative", "El mapa con sorpresa", "Diseña dos posibles caminos", "Programa una ruta creativa con pausas y al menos dos cambios de dirección.", "Crea un camino con varios giros y una pausa.", ["forward", "backward", "right", "left", "wait"], "Prueba dos órdenes distintos y elige cuál comunica mejor tu idea.", ["🗺️", "Piensa en dos opciones", "Un mismo reto puede resolverse con recorridos diferentes."], ["🧭", "Programa una opción", "Usa varios movimientos, dos giros y una pausa."], ["✨", "Compara y elige", "Prueba otra opción y decide cuál prefieres y por qué."], { creative: true, requirements: { minLength: 5, minMoves: 3, turns: 2, required: ["wait"] } });
+    addCourseMission(7, "open", "El laberinto abierto", "Resuelve el laberinto a tu manera", "Crea una ruta abierta con al menos seis acciones, cuatro movimientos y dos giros.", "Elige una ruta y explica por qué la escogiste.", ["forward", "backward", "right", "left", "wait"], "No hay una única respuesta: cumple los requisitos y prueba tu estrategia.", ["🏁", "Define tu estrategia", "Decide cómo entrar, cambiar de dirección y llegar a la meta."], ["🧩", "Construye el programa", "Incluye cuatro movimientos, dos giros y al menos seis acciones."], ["🔄", "Itera", "Si tu ruta no funciona como esperabas, modifica una parte y vuelve a probar."], { open: true, requirements: { minLength: 6, minMoves: 4, turns: 2 } });
+
+    addCourseMission(8, "creative", "Mi idea en un mapa", "Planea tu aventura", "Diseña una ruta con movimientos, una repetición y una pausa.", "Combina movimiento, Repetir y Esperar.", ["loop", "forward", "backward", "right", "left", "wait"], "Primero define el inicio y la meta. Luego elige qué tramo vale la pena repetir.", ["🗺️", "Imagina el destino", "Tu proyecto empieza con una idea sencilla que puedas contar."], ["🔁", "Planifica el patrón", "Usa un bloque Repetir con acciones dentro y agrega una pausa."], ["🧪", "Haz un primer ensayo", "Ejecuta una versión corta antes de agregar más detalles."], { creative: true, requirements: { minLength: 5, minMoves: 3, hasLoop: true, required: ["wait"] } });
+    addCourseMission(8, "creative", "El sello del explorador", "Agrega un dibujo", "Incluye un corazón o una estrella y al menos dos movimientos o trazos.", "Dibuja una figura y acompáñala con movimiento.", ["forwardPaint", "forward", "backward", "right", "left", "heart", "star"], "Puedes cambiar el tamaño de la figura y el grosor del trazo.", ["🎨", "Elige un símbolo", "Una figura puede ser el sello de tu aventura."], ["🖍️", "Dale contexto", "Combina tu figura con movimientos o trazos."], ["🌟", "Ajusta el diseño", "Ejecuta y modifica los bloques para acercarte a tu idea."], { creative: true, requirements: { minLength: 3, hasShape: true, minMoves: 2 } });
+    addCourseMission(8, "creative", "Voces de la aventura", "Escribe los diálogos", "Agrega al menos dos mensajes, una pausa y acciones para acompañar la historia.", "Cuenta dos momentos de tu historia con el bloque Decir.", ["say", "wait", "forward", "backward", "right", "left"], "Edita el texto de cada bloque Decir para que la historia sea tuya.", ["💬", "Divide la historia", "Piensa en un inicio y un segundo momento."], ["⌨️", "Escribe dos mensajes", "Agrega dos bloques Decir, una pausa y movimientos."], ["🎭", "Ensaya la escena", "Ejecuta y revisa si los mensajes aparecen en el momento adecuado."], { creative: true, requirements: { minLength: 5, minMoves: 1, required: ["say", "wait"], minCount: { say: 2 } } });
+    addCourseMission(8, "error", "La prueba final", "Encuentra y corrige una falla", "Revisa el programa de ejemplo, corrige el orden y agrega una instrucción que mejore la historia.", "Repara el programa y prueba tu mejora.", ["forward", "backward", "right", "left", "wait", "say"], "Lee el programa antes de cambiarlo. Después de repararlo, agrega un detalle propio.", ["🔍", "Observa el ejemplo", "Un buen proyecto también necesita pruebas y correcciones."], ["🛠️", "Arregla la secuencia", "Mueve Decir después del movimiento y la pausa."], ["💡", "Añade una idea tuya", "Cuando funcione, agrega otro mensaje o movimiento y vuelve a probar."], { sequence: ["forward", "wait", "say"], requirements: { required: ["say", "wait"] }, initialSequence: ["say", "wait", "forward"] });
+    addCourseMission(8, "open", "Presenta tu aventura", "Crea y comparte tu proyecto", "Crea un programa propio con repetición, dibujo, mensaje y al menos tres movimientos.", "Combina los bloques del curso en una aventura propia.", ["loop", "forwardPaint", "say", "wait", "forward", "backward", "right", "left", "heart", "star", "stop"], "No hay una secuencia única. Usa los requisitos como guía, prueba, corrige y cuéntale a alguien qué hace tu programa.", ["🏆", "Elige qué vas a crear", "Puede ser un recorrido, una historia o un dibujo con movimiento."], ["🧩", "Combina tus herramientas", "Incluye una repetición, un dibujo, un mensaje y al menos tres movimientos."], ["🎉", "Preséntalo", "Ejecuta tu proyecto y explica qué parte te gustaría mejorar después."], { open: true, requirements: { minLength: 8, minMoves: 3, hasLoop: true, hasDrawing: true, required: ["say", "wait"] } });
     const COURSE_TEST_MODE = false;
     if (!picker || !dropZone || !executeButton) return;
-    let current = 0, currentModule = 1, actions = [], running = false, canReset = false, frame = null, started = 0, duration = 0, guideIndex = 0, positionX = 0, rotation = 0, invalidExecutions = 0, inactivityTimer = null, hintAvailable = false, selectedProgramIndex = null;
+    let current = 0, currentModule = 1, actions = [], running = false, canReset = false, frame = null, started = 0, duration = 0, guideIndex = 0, positionX = 0, positionY = 0, rotation = 0, invalidExecutions = 0, inactivityTimer = null, hintAvailable = false, selectedProgramIndex = null, coursePaintLayer = null, courseSpeechBubble = null;
     const progressStorageKey = "robobloques-course-progress";
     const legacyStorageKey = "robobloques-course-completed";
+    const svgNamespace = "http://www.w3.org/2000/svg";
     let progress;
     try {
       progress = JSON.parse(localStorage.getItem(progressStorageKey) || "null");
@@ -219,20 +288,85 @@
       }
     });
     if (changeCharacterButton) changeCharacterButton.addEventListener("click", openCharacterModal);
-    const labels = { forward: ["⬆️", "Avanzar"], backward: ["⬇️", "Retroceder"], right: ["↷", "Girar derecha"], left: ["↶", "Girar izquierda"], wait: ["⏱️", "Esperar"] };
-    const defaultParameters = { forward: { duration: 2 }, backward: { duration: 2 }, right: { degrees: 45 }, left: { degrees: 45 }, wait: { duration: 1 } };
+    const labels = {
+      forward: ["⬆️", "Avanzar"], backward: ["⬇️", "Retroceder"], right: ["↷", "Girar derecha"], left: ["↶", "Girar izquierda"],
+      wait: ["⏱️", "Esperar"], loop: ["🔁", "Repetir"], forwardPaint: ["🖌️", "Avanzar y pintar"],
+      say: ["💬", "Decir"], heart: ["❤️", "Dibujar corazón"], star: ["⭐", "Dibujar estrella"], stop: ["⏹️", "Detener"]
+    };
+    const defaultParameters = { forward: { duration: 2 }, backward: { duration: 2 }, forwardPaint: { duration: 2 }, right: { degrees: 45 }, left: { degrees: 45 }, wait: { duration: 1 } };
     function mission() { return missions[current]; }
     function isLockedMission() { return moduleMissions(mission().module).indexOf(mission()) === 0; }
-    function createAction(type) { return Object.assign({ type: type }, defaultParameters[type] || {}); }
+    function createAction(type) {
+      const entry = Object.assign({ type: type }, defaultParameters[type] || {});
+      if (type === "loop") { entry.repetitions = 2; entry.children = []; }
+      if (type === "forwardPaint") entry.thickness = 4;
+      if (type === "say") { entry.message = "¡Hola!"; entry.duration = 2; }
+      if (type === "heart" || type === "star") { entry.size = 18; entry.thickness = 4; entry.duration = 1.2; }
+      return entry;
+    }
+    function escapeAttribute(value) {
+      return String(value || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
     function parameterMarkup(entry) {
+      if (entry.type === "say") return "<label>Mensaje <input class=\"course-parameter course-message-parameter\" data-parameter=\"message\" type=\"text\" maxlength=\"120\" value=\"" + escapeAttribute(entry.message) + "\"></label>";
       if (isLockedMission()) {
+        if (entry.type === "loop") return "<small class=\"course-locked-value\">· " + entry.repetitions + " veces</small>";
         return entry.duration ? "<small class=\"course-locked-value\">· " + entry.duration + " s</small>" : entry.degrees ? "<small class=\"course-locked-value\">· " + entry.degrees + "°</small>" : "";
       }
-      if (entry.type === "forward" || entry.type === "backward" || entry.type === "wait") return "<label>Segundos <input class=\"course-parameter\" data-parameter=\"duration\" type=\"number\" min=\"0.1\" max=\"60\" step=\"0.1\" value=\"" + entry.duration + "\"></label>";
+      if (entry.type === "forward" || entry.type === "backward" || entry.type === "forwardPaint" || entry.type === "wait") return "<label>Segundos <input class=\"course-parameter\" data-parameter=\"duration\" type=\"number\" min=\"0.1\" max=\"60\" step=\"0.1\" value=\"" + entry.duration + "\"></label>";
       if (entry.type === "right" || entry.type === "left") return "<label>Grados <input class=\"course-parameter\" data-parameter=\"degrees\" type=\"number\" min=\"1\" max=\"360\" step=\"1\" value=\"" + entry.degrees + "\"></label>";
+      if (entry.type === "loop") return "<label>Veces <input class=\"course-parameter\" data-parameter=\"repetitions\" type=\"number\" min=\"1\" max=\"10\" step=\"1\" value=\"" + entry.repetitions + "\"></label>";
+      if (entry.type === "forwardPaint" || entry.type === "heart" || entry.type === "star") return (entry.type === "forwardPaint" ? "<label>Segundos <input class=\"course-parameter\" data-parameter=\"duration\" type=\"number\" min=\"0.1\" max=\"60\" step=\"0.1\" value=\"" + entry.duration + "\"></label>" : "") + "<label>Grosor <input class=\"course-parameter\" data-parameter=\"thickness\" type=\"number\" min=\"1\" max=\"30\" step=\"1\" value=\"" + entry.thickness + "\"></label>" + (entry.type === "heart" || entry.type === "star" ? "<label>Tamaño <input class=\"course-parameter\" data-parameter=\"size\" type=\"number\" min=\"6\" max=\"35\" step=\"1\" value=\"" + entry.size + "\"></label>" : "");
       return "";
     }
+    function ensureCoursePaintLayer() {
+      if (coursePaintLayer || !stage) return coursePaintLayer;
+      coursePaintLayer = document.createElementNS(svgNamespace, "svg");
+      coursePaintLayer.setAttribute("class", "lesson-paint-layer");
+      coursePaintLayer.setAttribute("viewBox", "0 0 100 100");
+      coursePaintLayer.setAttribute("preserveAspectRatio", "none");
+      coursePaintLayer.setAttribute("aria-hidden", "true");
+      stage.insertBefore(coursePaintLayer, stage.firstChild);
+      return coursePaintLayer;
+    }
+    function clearCourseEffects() {
+      if (coursePaintLayer) coursePaintLayer.innerHTML = "";
+      if (courseSpeechBubble) courseSpeechBubble.remove();
+      courseSpeechBubble = null;
+    }
     function moduleMissions(module) { return missions.filter(function (item) { return item.module === module; }); }
+    function actionFromSpec(spec) {
+      if (typeof spec === "string") return createAction(spec);
+      const entry = createAction(spec.type);
+      Object.keys(spec).forEach(function (key) {
+        if (key === "children") entry.children = spec.children.map(actionFromSpec);
+        else if (key !== "type") entry[key] = spec[key];
+      });
+      return entry;
+    }
+    function flattenActions(entries, flattened) {
+      flattened = flattened || [];
+      entries.forEach(function (entry) {
+        if (entry.type === "loop") {
+          const repetitions = Math.max(1, Math.min(10, Number(entry.repetitions) || 2));
+          for (let count = 0; count < repetitions; count += 1) flattenActions(entry.children || [], flattened);
+        } else flattened.push(entry);
+      });
+      return flattened;
+    }
+    function containsNonemptyLoop(entries) {
+      return entries.some(function (entry) {
+        return entry.type === "loop" && ((entry.children || []).length > 0 || containsNonemptyLoop(entry.children || []));
+      });
+    }
+    function countActionType(entries, types) {
+      return flattenActions(entries).filter(function (entry) { return types.indexOf(entry.type) >= 0; }).length;
+    }
+    function countProgramBlocks(entries) {
+      return entries.reduce(function (total, entry) {
+        return total + 1 + (entry.type === "loop" ? countProgramBlocks(entry.children || []) : 0);
+      }, 0);
+    }
     function moduleComplete(module) { return moduleMissions(module).every(function (item) { return completed.indexOf(missions.indexOf(item)) >= 0; }); }
     function saveProgress() { progress.completedMissions = completed; progress.lastModule = currentModule; localStorage.setItem(progressStorageKey, JSON.stringify(progress)); }
     function totalStars() { return Object.keys(progress.missionStars).reduce(function (total, key) { return total + Math.max(0, Math.min(5, Number(progress.missionStars[key]) || 0)); }, 0); }
@@ -279,12 +413,27 @@
       if (successNext) successNext.textContent = nextModule ? "Pasar al siguiente módulo →" : "Siguiente misión →";
       if (successNext) successNext.dataset.destination = nextModule ? "module" : "mission";
     }
-    function calculateStars() { const item = mission(); const idealLength = item.sequence ? item.sequence.length : item.requirements && item.requirements.minLength ? item.requirements.minLength : actions.length; let stars = 5; if (invalidExecutions >= 1) stars--; if (invalidExecutions >= 3) stars--; if (actions.length > idealLength) stars--; if (actions.length > idealLength + 2) stars--; return Math.max(1, stars); }
-    function renderScore(stars) { if (successScore) successScore.textContent = "★".repeat(stars) + "☆".repeat(5 - stars); if (successScoreLabel) successScoreLabel.textContent = "Alcanzaste " + stars + " " + (stars === 1 ? "estrella" : "estrellas"); if (successScoreDetails) successScoreDetails.textContent = "Usaste " + actions.length + " bloque" + (actions.length === 1 ? "" : "s") + " y realizaste " + (invalidExecutions + 1) + " intento" + (invalidExecutions === 0 ? "" : "s") + ". " + (stars === 5 ? "¡Solución precisa y optimizada!" : "Puedes repetirla para mejorar tu puntuación."); }
+    function calculateStars() { const item = mission(); const blockCount = countProgramBlocks(actions); const idealLength = item.sequence ? item.sequence.length : item.requirements && item.requirements.minLength ? item.requirements.minLength : blockCount; let stars = 5; if (invalidExecutions >= 1) stars--; if (invalidExecutions >= 3) stars--; if (blockCount > idealLength) stars--; if (blockCount > idealLength + 2) stars--; return Math.max(1, stars); }
+    function renderScore(stars) { const blockCount = countProgramBlocks(actions); if (successScore) successScore.textContent = "★".repeat(stars) + "☆".repeat(5 - stars); if (successScoreLabel) successScoreLabel.textContent = "Alcanzaste " + stars + " " + (stars === 1 ? "estrella" : "estrellas"); if (successScoreDetails) successScoreDetails.textContent = "Usaste " + blockCount + " bloque" + (blockCount === 1 ? "" : "s") + " y realizaste " + (invalidExecutions + 1) + " intento" + (invalidExecutions === 0 ? "" : "s") + ". " + (stars === 5 ? "¡Solución precisa y optimizada!" : "Puedes repetirla para mejorar tu puntuación."); }
     function completeMission(stars) { if (completed.indexOf(current) < 0) completed.push(current); const previousStars = Number(progress.missionStars[current]) || 0; progress.missionStars[current] = Math.max(previousStars, stars); progress.stars = totalStars(); renderScore(progress.missionStars[current]); saveProgress(); if (inactivityTimer) clearTimeout(inactivityTimer); hintAvailable = false; hintButton.disabled = true; if (hintBubble) { hintBubble.classList.remove("is-visible"); hintBubble.setAttribute("aria-hidden", "true"); hintButton.setAttribute("aria-expanded", "false"); } closeGuide(); renderMissionList(); renderModules(); updateMissionNavigation(); updateProgressDisplay(); }
     function isMissionUnlocked(index) { if (COURSE_TEST_MODE) return true; const item = missions[index]; const moduleIndex = moduleMissions(item.module).indexOf(item); return moduleIndex === 0 || completed.indexOf(missions.indexOf(moduleMissions(item.module)[moduleIndex - 1])) >= 0; }
     function updateMissionNavigation() { if (!previousMissionButton || !nextMissionButton || !missionNavigationStatus) return; const moduleItems = moduleMissions(currentModule); const modulePosition = moduleItems.indexOf(mission()); const previous = modulePosition > 0 ? missions.indexOf(moduleItems[modulePosition - 1]) : -1; const next = modulePosition < moduleItems.length - 1 ? missions.indexOf(moduleItems[modulePosition + 1]) : -1; previousMissionButton.disabled = previous < 0; nextMissionButton.disabled = next < 0 || !isMissionUnlocked(next); missionNavigationStatus.textContent = "Misión " + (modulePosition + 1) + " de " + moduleItems.length; previousMissionButton.setAttribute("aria-label", previous >= 0 ? "Ir a " + moduleItems[modulePosition - 1].name : "No hay misión anterior"); nextMissionButton.setAttribute("aria-label", next >= 0 ? "Ir a " + moduleItems[modulePosition + 1].name : "No hay misión siguiente"); }
-    function renderModules() { const list = document.querySelector("#module-list"); if (!list) return; list.innerHTML = ""; [1, 2].forEach(function (module) { const info = moduleInfo[module]; const unlocked = COURSE_TEST_MODE || module === 1 || moduleComplete(1); const button = document.createElement("button"); button.type = "button"; button.className = "module-item " + (module === currentModule ? "is-current " : "") + (!unlocked ? "is-locked" : ""); button.disabled = !unlocked; button.innerHTML = "<span>" + module + "</span><div><strong>" + info.name + "</strong><small class=\"module-level\">" + info.level + "</small><small>" + info.focus + "</small><small>" + (moduleComplete(module) ? "Completado" : unlocked ? "Disponible" : "Bloqueado") + "</small></div><b>" + (unlocked ? "›" : "🔒") + "</b>"; button.addEventListener("click", function () { if (unlocked) loadModule(module); }); list.appendChild(button); }); }
+    function renderModules() {
+      const list = document.querySelector("#module-list");
+      if (!list) return;
+      list.innerHTML = "";
+      Object.keys(moduleInfo).map(Number).forEach(function (module) {
+        const info = moduleInfo[module];
+        const unlocked = COURSE_TEST_MODE || module === 1 || moduleComplete(module - 1);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "module-item " + (module === currentModule ? "is-current " : "") + (!unlocked ? "is-locked" : "");
+        button.disabled = !unlocked;
+        button.innerHTML = "<span>" + module + "</span><div><strong>" + info.name + "</strong><small class=\"module-level\">" + info.level + "</small><small>" + info.focus + "</small><small>" + (moduleComplete(module) ? "Completado" : unlocked ? "Disponible" : "Bloqueado") + "</small></div><b>" + (unlocked ? "›" : "🔒") + "</b>";
+        button.addEventListener("click", function () { if (unlocked) loadModule(module); });
+        list.appendChild(button);
+      });
+    }
     function renderMissionList() { const list = document.querySelector("#mission-list"); list.innerHTML = ""; missions.forEach(function (item, index) { if (item.module !== currentModule) return; const moduleIndex = moduleMissions(currentModule).indexOf(item); const unlocked = COURSE_TEST_MODE || moduleIndex === 0 || completed.indexOf(missions.indexOf(moduleMissions(currentModule)[moduleIndex - 1])) >= 0; const earnedStars = Number(progress.missionStars[index]) || 0; const status = completed.indexOf(index) >= 0 ? "Completada · " + "★".repeat(earnedStars) + "☆".repeat(5 - earnedStars) : unlocked ? "Disponible · hasta 5 estrellas" : "Bloqueada"; const el = document.createElement("button"); el.type = "button"; el.className = "lesson-item " + (index === current ? "is-current " : "") + (!unlocked ? "is-locked" : ""); el.disabled = !unlocked; el.innerHTML = "<span>" + (moduleIndex + 1) + "</span><div><strong>" + item.name + "</strong><small>" + status + "</small></div><b>" + (unlocked ? "›" : "🔒") + "</b>"; el.addEventListener("click", function () { if (unlocked) loadMission(index); }); list.appendChild(el); }); }
     function loadModule(module) {
       currentModule = module;
@@ -295,11 +444,200 @@
       if (!selectedCourseCharacter()) return;
       setTimeout(function () { showModuleWelcome(module); }, 120);
     }
-    function renderProgram() { dropZone.innerHTML = ""; if (!actions.length) { selectedProgramIndex = null; dropZone.innerHTML = "<div class=\"empty-program\"><span class=\"plus-icon\">＋</span><p>Suelta aquí tu bloque<br><small>o tócalo para añadirlo</small></p></div>"; return; } if (selectedProgramIndex !== null && selectedProgramIndex >= actions.length) selectedProgramIndex = null; actions.forEach(function (entry, index) { const block = document.createElement("div"); block.className = "program-block block-" + (entry.type === "wait" ? "control" : "movement") + (selectedProgramIndex === index ? " is-selected" : ""); block.draggable = !running && window.innerWidth > 700; block.dataset.index = index; block.innerHTML = "<span>" + labels[entry.type][0] + "</span><strong>" + labels[entry.type][1] + "</strong>" + parameterMarkup(entry) + "<button type=\"button\" aria-label=\"Quitar bloque\">×</button>"; block.addEventListener("click", function (event) { if (running || window.innerWidth > 700 || event.target.closest("button, input")) return; if (selectedProgramIndex === null) { selectedProgramIndex = index; renderProgram(); return; } if (selectedProgramIndex === index) { selectedProgramIndex = null; renderProgram(); return; } const from = selectedProgramIndex; const targetRect = block.getBoundingClientRect(); let to = index + (event.clientY > targetRect.top + targetRect.height / 2 ? 1 : 0); const moved = actions.splice(from, 1)[0]; if (from < to) to--; actions.splice(Math.max(0, Math.min(actions.length, to)), 0, moved); selectedProgramIndex = null; renderProgram(); resetInactivity(); }); block.addEventListener("dragstart", function (event) { event.dataTransfer.setData("text/course-index", String(index)); block.classList.add("is-dragging"); }); block.addEventListener("dragend", function () { block.classList.remove("is-dragging"); }); const parameter = block.querySelector(".course-parameter"); if (parameter) parameter.addEventListener("change", function (event) { const input = event.target; const value = input.dataset.parameter === "degrees" ? Math.max(1, Math.min(360, Math.round(Number(input.value) || 45))) : Math.max(.1, Math.min(60, Number(input.value) || 1)); entry[input.dataset.parameter] = value; input.value = value; resetInactivity(); }); block.querySelector("button").addEventListener("click", function () { if (!running) { actions.splice(index, 1); selectedProgramIndex = null; renderProgram(); resetInactivity(); if (!actions.length) enableHint(); } }); dropZone.appendChild(block); }); }
+    function updateActionParameter(entry, input) {
+      const parameter = input.dataset.parameter;
+      if (parameter === "message") {
+        entry.message = input.value.slice(0, 120);
+        return;
+      }
+      const raw = Number(input.value);
+      const limits = {
+        duration: [.1, 60, raw || 1],
+        degrees: [1, 360, Math.round(raw || 45)],
+        repetitions: [1, 10, Math.round(raw || 2)],
+        thickness: [1, 30, Math.round(raw || 4)],
+        size: [6, 35, Math.round(raw || 18)]
+      }[parameter];
+      if (!limits) return;
+      entry[parameter] = Math.max(limits[0], Math.min(limits[1], limits[2]));
+      input.value = entry[parameter];
+    }
+    function bindActionParameters(container, entry) {
+      container.querySelectorAll(".course-parameter").forEach(function (input) {
+        input.addEventListener("input", function () {
+          if (input.dataset.parameter === "message") updateActionParameter(entry, input);
+        });
+        input.addEventListener("change", function () {
+          updateActionParameter(entry, input);
+          resetInactivity();
+        });
+      });
+    }
+    function renderProgram() {
+      dropZone.innerHTML = "";
+      if (!actions.length) {
+        selectedProgramIndex = null;
+        dropZone.innerHTML = "<div class=\"empty-program\"><span class=\"plus-icon\">＋</span><p>Suelta aquí tu bloque<br><small>o tócalo para añadirlo</small></p></div>";
+        return;
+      }
+      if (selectedProgramIndex !== null && selectedProgramIndex >= actions.length) selectedProgramIndex = null;
+      actions.forEach(function (entry, index) {
+        const block = document.createElement("div");
+        const color = actionCatalog[entry.type].color;
+        block.className = "program-block block-" + color + (selectedProgramIndex === index ? " is-selected" : "");
+        block.draggable = !running && window.innerWidth > 700;
+        block.dataset.index = index;
+        block.innerHTML = "<span>" + labels[entry.type][0] + "</span><strong>" + labels[entry.type][1] + "</strong>" + parameterMarkup(entry) + "<button type=\"button\" aria-label=\"Quitar bloque\">×</button>";
+        if (entry.type === "loop") {
+          const children = document.createElement("div");
+          children.className = "course-loop-children";
+          children.setAttribute("aria-label", "Acciones dentro de Repetir");
+          if (!entry.children.length) {
+            children.innerHTML = "<small>Selecciona Repetir y toca los bloques que quieras incluir.</small>";
+          }
+          entry.children.forEach(function (child, childIndex) {
+            const childBlock = document.createElement("div");
+            childBlock.className = "course-loop-child block-" + actionCatalog[child.type].color;
+            childBlock.innerHTML = "<span>" + labels[child.type][0] + "</span><strong>" + labels[child.type][1] + "</strong>" + parameterMarkup(child) + "<button type=\"button\" data-move=\"up\" aria-label=\"Mover arriba\">↑</button><button type=\"button\" data-move=\"down\" aria-label=\"Mover abajo\">↓</button><button type=\"button\" data-remove=\"true\" aria-label=\"Quitar bloque\">×</button>";
+            bindActionParameters(childBlock, child);
+            childBlock.querySelector("[data-move=\"up\"]").disabled = childIndex === 0;
+            childBlock.querySelector("[data-move=\"down\"]").disabled = childIndex === entry.children.length - 1;
+            childBlock.querySelector("[data-move=\"up\"]").addEventListener("click", function (event) {
+              event.stopPropagation();
+              if (childIndex > 0) { const moved = entry.children.splice(childIndex, 1)[0]; entry.children.splice(childIndex - 1, 0, moved); renderProgram(); }
+            });
+            childBlock.querySelector("[data-move=\"down\"]").addEventListener("click", function (event) {
+              event.stopPropagation();
+              if (childIndex < entry.children.length - 1) { const moved = entry.children.splice(childIndex, 1)[0]; entry.children.splice(childIndex + 1, 0, moved); renderProgram(); }
+            });
+            childBlock.querySelector("[data-remove]").addEventListener("click", function (event) {
+              event.stopPropagation();
+              entry.children.splice(childIndex, 1);
+              renderProgram();
+            });
+            children.appendChild(childBlock);
+          });
+          block.appendChild(children);
+        }
+        bindActionParameters(block, entry);
+        block.addEventListener("click", function (event) {
+          if (running || event.target.closest("button, input")) return;
+          if (entry.type === "loop") {
+            selectedProgramIndex = selectedProgramIndex === index ? null : index;
+            document.querySelector("#block-note").textContent = selectedProgramIndex === index
+              ? "Repetir está seleccionado: toca los bloques que quieras incluir."
+              : "Toca Repetir para seleccionarlo y agrega bloques dentro; arrastra los demás para ordenarlos.";
+            renderProgram();
+            return;
+          }
+          if (window.innerWidth > 700) return;
+          if (selectedProgramIndex !== null && actions[selectedProgramIndex] && actions[selectedProgramIndex].type === "loop" && selectedProgramIndex !== index) selectedProgramIndex = null;
+          if (selectedProgramIndex === null) { selectedProgramIndex = index; renderProgram(); return; }
+          if (selectedProgramIndex === index) { selectedProgramIndex = null; renderProgram(); return; }
+          const from = selectedProgramIndex;
+          const targetRect = block.getBoundingClientRect();
+          let to = index + (event.clientY > targetRect.top + targetRect.height / 2 ? 1 : 0);
+          const moved = actions.splice(from, 1)[0];
+          if (from < to) to--;
+          actions.splice(Math.max(0, Math.min(actions.length, to)), 0, moved);
+          selectedProgramIndex = null;
+          renderProgram();
+          resetInactivity();
+        });
+        block.addEventListener("dragstart", function (event) {
+          event.dataTransfer.setData("text/course-index", String(index));
+          block.classList.add("is-dragging");
+        });
+        block.addEventListener("dragend", function () { block.classList.remove("is-dragging"); });
+        block.querySelector("button[aria-label=\"Quitar bloque\"]").addEventListener("click", function (event) {
+          event.stopPropagation();
+          if (!running) {
+            actions.splice(index, 1);
+            selectedProgramIndex = null;
+            renderProgram();
+            resetInactivity();
+            if (!actions.length) enableHint();
+          }
+        });
+        dropZone.appendChild(block);
+      });
+    }
     function clearMissionProgram() { actions = []; selectedProgramIndex = null; renderProgram(); }
-    function addAction(type) { if (running || mission().blocks.indexOf(type) < 0) return; actions.push(createAction(type)); renderProgram(); resetInactivity(); }
-    function renderPicker() { picker.innerHTML = ""; mission().blocks.forEach(function (type) { const button = document.createElement("button"); button.type = "button"; button.draggable = true; button.className = "visual-block block-" + (type === "wait" ? "control" : "movement"); button.innerHTML = "<span class=\"block-icon\">" + labels[type][0] + "</span><strong>" + labels[type][1] + "</strong>"; button.addEventListener("click", function () { addAction(type); }); button.addEventListener("dragstart", function (event) { event.dataTransfer.setData("text/course-action", type); }); picker.appendChild(button); }); }
-    function loadMission(index, fromModule) { current = index; const item = mission(); currentModule = item.module; running = false; renderCourseCharacter(); if (frame) cancelAnimationFrame(frame); frame = null; positionX = 0; rotation = 0; character.style.transform = "translateX(0) rotate(0deg)"; clearMissionProgram(); if (item.initialSequence) { actions = item.initialSequence.map(function (type) { return createAction(type); }); renderProgram(); } canReset = false; invalidExecutions = 0; hintAvailable = false; hintButton.disabled = true; hideSuccess(); if (hintBubble) { hintBubble.classList.remove("is-visible"); hintBubble.setAttribute("aria-hidden", "true"); hintButton.setAttribute("aria-expanded", "false"); } renderPicker(); renderMissionList(); renderModules(); updateMissionNavigation(); const kindNames = { guided: "guiada", comprehension: "comprensión", error: "corrección de errores", creative: "creativa", open: "reto abierto" }; const info = moduleInfo[item.module]; document.querySelector("#mission-eyebrow").textContent = "Módulo " + item.module + " · Misión " + (moduleMissions(item.module).indexOf(item) + 1); document.querySelector("#curso-title").textContent = item.name; document.querySelector("#lesson-number").textContent = "0" + (moduleMissions(item.module).indexOf(item) + 1); document.querySelector("#module-kicker").textContent = info.level + " · " + info.name + " · " + kindNames[item.kind]; document.querySelector("#lesson-title").textContent = item.title;     document.querySelector("#lesson-objective").innerHTML = personalizeText(item.objective); document.querySelector("#lesson-target").textContent = personalizeText(item.target); document.querySelector("#lesson-challenge").textContent = personalizeText(item.target);     document.querySelector("#block-note").textContent = isLockedMission() ? "Valores fijados en esta primera misión del módulo" : "Arrastra para ordenar y modifica duración o grados cuando aparezcan"; document.querySelector("#mission-progress").textContent = "⭐ Módulo " + item.module + " · " + (moduleMissions(item.module).indexOf(item) + 1) + " de " + moduleMissions(item.module).length; document.querySelector("#course-percent").textContent = Math.round(completed.length * 100 / missions.length) + "%"; document.querySelector("#course-progress-bar").style.width = (completed.length * 100 / missions.length) + "%"; controls(); guideIndex = 0; closeGuide(); resetInactivity();
+    function addAction(type) {
+      if (running || mission().blocks.indexOf(type) < 0) return;
+      const selectedLoop = selectedProgramIndex !== null ? actions[selectedProgramIndex] : null;
+      if (selectedLoop && selectedLoop.type === "loop") {
+        if (type !== "loop") selectedLoop.children.push(createAction(type));
+      } else actions.push(createAction(type));
+      renderProgram();
+      resetInactivity();
+    }
+    function renderPicker() {
+      picker.innerHTML = "";
+      mission().blocks.forEach(function (type) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.draggable = true;
+        button.className = "visual-block block-" + actionCatalog[type].color;
+        button.innerHTML = "<span class=\"block-icon\">" + labels[type][0] + "</span><strong>" + labels[type][1] + "</strong>";
+        button.addEventListener("click", function () { addAction(type); });
+        button.addEventListener("dragstart", function (event) { event.dataTransfer.setData("text/course-action", type); });
+        picker.appendChild(button);
+      });
+    }
+    function loadMission(index, fromModule) {
+      current = index;
+      const item = mission();
+      currentModule = item.module;
+      if (sceneArt) sceneArt.src = sceneImageForMission(item);
+      running = false;
+      renderCourseCharacter();
+      if (frame) cancelAnimationFrame(frame);
+      frame = null;
+      positionX = 0;
+      positionY = 0;
+      rotation = 0;
+      character.style.transform = "translate(0, 0) rotate(0deg)";
+      clearCourseEffects();
+      clearMissionProgram();
+      if (item.initialSequence) {
+        actions = item.initialSequence.map(actionFromSpec);
+        renderProgram();
+      }
+      canReset = false;
+      invalidExecutions = 0;
+      hintAvailable = false;
+      hintButton.disabled = true;
+      hideSuccess();
+      if (hintBubble) {
+        hintBubble.classList.remove("is-visible");
+        hintBubble.setAttribute("aria-hidden", "true");
+        hintButton.setAttribute("aria-expanded", "false");
+      }
+      renderPicker();
+      renderMissionList();
+      renderModules();
+      updateMissionNavigation();
+      const kindNames = { guided: "guiada", comprehension: "comprensión", error: "corrección de errores", creative: "creativa", open: "reto abierto" };
+      const info = moduleInfo[item.module];
+      document.querySelector("#mission-eyebrow").textContent = "Módulo " + item.module + " · Misión " + (moduleMissions(item.module).indexOf(item) + 1);
+      document.querySelector("#curso-title").textContent = item.name;
+      document.querySelector("#lesson-number").textContent = String(moduleMissions(item.module).indexOf(item) + 1).padStart(2, "0");
+      document.querySelector("#module-kicker").textContent = info.level + " · " + info.name + " · " + kindNames[item.kind];
+      document.querySelector("#lesson-title").textContent = item.title;
+      document.querySelector("#lesson-objective").innerHTML = personalizeText(item.objective);
+      document.querySelector("#lesson-target").textContent = personalizeText(item.target);
+      document.querySelector("#lesson-challenge").textContent = personalizeText(item.target);
+      document.querySelector("#block-note").textContent = selectedProgramIndex !== null && actions[selectedProgramIndex] && actions[selectedProgramIndex].type === "loop"
+        ? "Repetir está seleccionado: toca los bloques que quieras incluir."
+        : isLockedMission() ? "Valores fijados en esta primera misión del módulo" : "Toca Repetir para seleccionarlo y agrega bloques dentro; arrastra los demás para ordenarlos.";
+      document.querySelector("#mission-progress").textContent = "⭐ Módulo " + item.module + " · " + (moduleMissions(item.module).indexOf(item) + 1) + " de " + moduleMissions(item.module).length;
+      document.querySelector("#course-percent").textContent = Math.round(completed.length * 100 / missions.length) + "%";
+      document.querySelector("#course-progress-bar").style.width = (completed.length * 100 / missions.length) + "%";
+      controls();
+      guideIndex = 0;
+      closeGuide();
+      resetInactivity();
       if (selectedCourseCharacter() && !fromModule) {
         const firstMissionOfModule = moduleMissions(currentModule)[0] === mission();
         setTimeout(function () {
@@ -441,7 +779,7 @@
     }
     function showContextHelp(type) { const item = { forward: ["⬆️", "Bloque Avanzar", "Mueve a tu personaje hacia adelante."], backward: ["⬇️", "Bloque Retroceder", "Haz que tu personaje vuelva sobre su camino."], right: ["↷", "Bloque Girar derecha", "Cambia el rumbo 45 grados."], left: ["↶", "Bloque Girar izquierda", "Cambia el rumbo hacia el otro lado."], wait: ["⏱️", "Bloque Esperar", "Haz que tu personaje haga una pausa antes de continuar."] }[type]; if (!item) return; guide.dataset.mode = "context-help"; guide.dataset.target = "#lesson-blocks"; guide.dataset.demo = ""; const helpTitle = item[1]; const helpText = isLockedMission() ? item[2] + " En esta misión el valor está fijado." : item[2] + " Después puedes cambiar sus segundos o grados y arrastrarlo para ordenar tu programa."; document.querySelector("#lesson-guide-step").textContent = "Nuevo bloque"; document.querySelector("#lesson-guide-icon").textContent = item[0]; document.querySelector("#lesson-guide-title").textContent = helpTitle; document.querySelector("#lesson-guide-text").textContent = helpText; document.querySelector("#lesson-guide-next").textContent = "¡Entendido! ✓"; guide.classList.remove("is-welcome"); guide.classList.add("is-visible"); guide.setAttribute("aria-hidden", "false"); document.documentElement.classList.add("lesson-tour-active"); document.body.classList.add("lesson-tour-active"); document.querySelector("#lesson-guide-spotlight").style.display = "block"; renderLessonMobileCard("Nuevo bloque", helpTitle, helpText, "¡Entendido! ✓", false); replayGuideMessage(); setTimeout(positionGuide, 0); }
     function showModuleHelp() { guide.dataset.mode = "module-help"; guide.dataset.target = ".lesson-intro"; guide.dataset.demo = ""; const helpTitle = "Así funciona este módulo"; const helpText = "Aprenderás con misiones distintas: algunas te guían, otras te piden pensar, corregir errores y crear tus propias soluciones."; document.querySelector("#lesson-guide-step").textContent = "Comienza el módulo"; document.querySelector("#lesson-guide-icon").textContent = "🗺️"; document.querySelector("#lesson-guide-title").textContent = helpTitle; document.querySelector("#lesson-guide-text").textContent = helpText; document.querySelector("#lesson-guide-next").textContent = "¡Vamos! ➜"; guide.classList.remove("is-welcome"); guide.classList.add("is-visible"); guide.setAttribute("aria-hidden", "false"); document.documentElement.classList.add("lesson-tour-active"); document.body.classList.add("lesson-tour-active"); document.querySelector("#lesson-guide-spotlight").style.display = "block"; renderLessonMobileCard("Comienza el módulo", helpTitle, helpText, "¡Vamos! ➜", false); replayGuideMessage(); setTimeout(positionGuide, 0); }
-    function showModuleWelcome(module) { if (!selectedCourseCharacter()) return; const info = moduleInfo[module]; guide.dataset.mode = "module-welcome"; guide.dataset.target = ""; guide.dataset.demo = ""; document.querySelector("#lesson-guide-step").textContent = "Módulo " + module + " · Bienvenida"; document.querySelector("#lesson-guide-icon").textContent = module === 1 ? "🧭" : "⏱️"; document.querySelector("#lesson-guide-title").textContent = "¡Comienza " + info.name + "!"; document.querySelector("#lesson-guide-text").textContent = personalizeText(info.welcome); document.querySelector("#lesson-guide-next").textContent = "Comenzar misión ➜"; guide.classList.add("is-visible", "is-welcome"); guide.setAttribute("aria-hidden", "false"); document.documentElement.classList.add("lesson-tour-active"); document.body.classList.add("lesson-tour-active"); renderLessonMobileCard("Módulo " + module + " · Bienvenida", "¡Comienza " + info.name + "!", personalizeText(info.welcome), "Comenzar misión ➜", true); replayGuideMessage(); setTimeout(positionGuide, 0); }
+    function showModuleWelcome(module) { if (!selectedCourseCharacter()) return; const info = moduleInfo[module]; guide.dataset.mode = "module-welcome"; guide.dataset.target = ""; guide.dataset.demo = ""; document.querySelector("#lesson-guide-step").textContent = "Módulo " + module + " · Bienvenida"; document.querySelector("#lesson-guide-icon").textContent = info.icon || (module === 1 ? "🧭" : "⏱️"); document.querySelector("#lesson-guide-title").textContent = "¡Comienza " + info.name + "!"; document.querySelector("#lesson-guide-text").textContent = personalizeText(info.welcome); document.querySelector("#lesson-guide-next").textContent = "Comenzar misión ➜"; guide.classList.add("is-visible", "is-welcome"); guide.setAttribute("aria-hidden", "false"); document.documentElement.classList.add("lesson-tour-active"); document.body.classList.add("lesson-tour-active"); renderLessonMobileCard("Módulo " + module + " · Bienvenida", "¡Comienza " + info.name + "!", personalizeText(info.welcome), "Comenzar misión ➜", true); replayGuideMessage(); setTimeout(positionGuide, 0); }
     function showWelcome() { guide.dataset.mode = "welcome"; guide.dataset.welcomeIndex = "0"; guide.dataset.target = ""; guide.dataset.demo = ""; document.querySelector("#lesson-guide-step").textContent = "Tu aventura comienza"; document.querySelector("#lesson-guide-icon").textContent = "🌿"; document.querySelector("#lesson-guide-title").textContent = "¡Hola, explorador!"; document.querySelector("#lesson-guide-text").textContent = "Soy Parachico y te acompañaré a aprender programación. En este curso conocerás las misiones, armarás programas con bloques y verás a tu personaje poner tus ideas en movimiento."; document.querySelector("#lesson-guide-next").textContent = "Conocer el curso ➜"; guide.classList.add("is-visible", "is-welcome"); guide.setAttribute("aria-hidden", "false"); document.documentElement.classList.add("lesson-tour-active"); document.body.classList.add("lesson-tour-active"); renderLessonMobileCard("Tu aventura comienza", "¡Hola, explorador!", "Soy Parachico y te acompañaré a aprender programación. En este curso conocerás las misiones, armarás programas con bloques y verás a tu personaje poner tus ideas en movimiento.", "Conocer el curso ➜", true); replayGuideMessage(); setTimeout(positionGuide, 0); }
     function guideSteps() { const steps = mission().guide ? mission().guide.slice() : []; if (!isLockedMission()) steps.push({ icon: "🛠️", title: "Busca las cinco estrellas", text: "Planifica antes de ejecutar, usa solo los bloques necesarios y evita intentos incorrectos. Así podrás conseguir hasta cinco estrellas." }); return steps; }
     function showGuide() { if (!selectedCourseCharacter()) return; const steps = guideSteps(); if (!steps.length) return; const step = steps[guideIndex]; const targetSelector = guideIndex === 0 ? ".lesson-stage" : guideIndex === 1 ? "#lesson-blocks" : "#lesson-drop-zone"; const guideCopy = (step.title + " " + step.text).toLowerCase(); guide.dataset.target = targetSelector; guide.dataset.demo = /arrastr|reordena|coloca/.test(guideCopy) ? "drag" : /ejecuta|cinco estrellas/.test(guideCopy) ? "execute" : ""; document.querySelector("#lesson-guide-step").textContent = guideIndex + 1 + " de " + steps.length; document.querySelector("#lesson-guide-icon").textContent = step.icon; document.querySelector("#lesson-guide-title").textContent = step.title; document.querySelector("#lesson-guide-text").textContent = personalizeText(step.text) + (!isLockedMission() && guideIndex < steps.length - 1 ? " También puedes editar los segundos o grados y arrastrar los bloques para cambiar su orden." : ""); document.querySelector("#lesson-guide-next").textContent = guideIndex === steps.length - 1 ? "¡Entendido! ✓" : "Siguiente ➜"; guide.classList.remove("is-welcome"); guide.classList.add("is-visible"); guide.setAttribute("aria-hidden", "false"); document.documentElement.classList.add("lesson-tour-active"); document.body.classList.add("lesson-tour-active"); document.querySelector("#lesson-guide-spotlight").style.display = "block"; renderLessonMobileCard((guideIndex + 1) + " de " + steps.length, step.title, personalizeText(step.text), document.querySelector("#lesson-guide-next").textContent, false); replayGuideMessage(); setTimeout(positionGuide, 0); }
@@ -452,9 +790,228 @@
     dropZone.addEventListener("dragover", function (event) { if (event.dataTransfer.types.indexOf("text/course-action") >= 0 || event.dataTransfer.types.indexOf("text/course-index") >= 0) { event.preventDefault(); dropZone.classList.add("is-over"); } });
     dropZone.addEventListener("dragleave", function () { dropZone.classList.remove("is-over"); });
     dropZone.addEventListener("drop", function (event) { event.preventDefault(); dropZone.classList.remove("is-over"); const draggedIndex = event.dataTransfer.getData("text/course-index"); if (draggedIndex !== "") { const from = Number(draggedIndex); const target = event.target.closest(".program-block"); let to = target ? Number(target.dataset.index) : actions.length; if (from !== to) { const moved = actions.splice(from, 1)[0]; if (from < to) to--; actions.splice(Math.max(0, to), 0, moved); renderProgram(); resetInactivity(); } return; } addAction(event.dataTransfer.getData("text/course-action")); });
-    executeButton.addEventListener("click", function () { focusExecutionStage(); if (running) return; resetInactivity(); const item = mission(); const actual = actions.map(function (a) { return a.type; }); const requirements = item.requirements || {}; const count = function (types) { return actual.filter(function (type) { return types.indexOf(type) >= 0; }).length; }; if (!actions.length) { document.querySelector("#lesson-challenge").textContent = "Agrega los bloques necesarios antes de ejecutar."; enableHint(); return; } const valid = item.creative || item.open ? actual.length >= (requirements.minLength || 3) && count(["forward", "backward"]) >= (requirements.minMoves || 0) && count(["right", "left"]) >= (requirements.turns || 0) && (!requirements.required || requirements.required.every(function (type) { return actual.indexOf(type) >= 0; })) : actual.join(",") === item.sequence.join(","); if (!valid) { invalidExecutions++; document.querySelector("#lesson-challenge").textContent = "Revisa el orden y la cantidad de bloques e inténtalo de nuevo."; if (invalidExecutions >= 2) enableHint(); return; } const expected = item.sequence || actual; hideSuccess(); running = true; canReset = false; controls(); let step = 0, stepStart = performance.now(), stepX = positionX, stepRotation = rotation; function finish() { running = false; canReset = true; controls(); completeMission(calculateStars()); showSuccess(); } function animate(now) { if (!running) return; const type = expected[step], entry = actions[step] || createAction(type); const stepDuration = entry.duration ? entry.duration * 1000 : 500; const progress = Math.min(1, (now - stepStart) / stepDuration); const stageStyles = stage ? getComputedStyle(stage) : null; const horizontalPadding = stageStyles ? parseFloat(stageStyles.paddingLeft) + parseFloat(stageStyles.paddingRight) : 68; const characterWidth = character ? character.getBoundingClientRect().width : 112; const availableWidth = Math.max(0, (stage ? stage.clientWidth : 400) - horizontalPadding - characterWidth); const limit = Math.max(0, availableWidth - 8); let targetX = stepX, targetRotation = stepRotation; if (type === "forward") targetX = Math.min(limit, stepX + 110); if (type === "backward") targetX = Math.max(0, stepX - 110); if (type === "right") targetRotation = stepRotation + (entry.degrees || 45); if (type === "left") targetRotation = stepRotation - (entry.degrees || 45); positionX = stepX + (targetX - stepX) * progress; rotation = stepRotation + (targetRotation - stepRotation) * progress; character.style.transform = "translateX(" + positionX + "px) rotate(" + rotation + "deg)"; if (progress < 1) { frame = requestAnimationFrame(animate); return; } positionX = targetX; rotation = targetRotation; step++; if (step >= expected.length) { finish(); return; } stepStart = now; stepX = positionX; stepRotation = rotation; frame = requestAnimationFrame(animate); } frame = requestAnimationFrame(animate); });
-    stopButton.addEventListener("click", function () { focusExecutionStage(); if (!running) return; running = false; if (frame) cancelAnimationFrame(frame); canReset = true; controls(); resetInactivity(); });
-    restartButton.addEventListener("click", function () { focusExecutionStage(); if (running || !canReset) return; if (frame) cancelAnimationFrame(frame); positionX = 0; rotation = 0; character.style.transform = "translateX(0) rotate(0deg)"; hideSuccess(); running = false; canReset = false; controls(); resetInactivity(); });
+    executeButton.addEventListener("click", function () {
+      focusExecutionStage();
+      if (running) return;
+      resetInactivity();
+      const item = mission();
+      const requirements = item.requirements || {};
+      const program = flattenActions(actions);
+      const actual = program.map(function (entry) { return entry.type; });
+      const count = function (types) { return countActionType(actions, types); };
+      if (!program.length) {
+        document.querySelector("#lesson-challenge").textContent = "Agrega los bloques necesarios antes de ejecutar.";
+        enableHint();
+        return;
+      }
+      let meetsRequirements = true;
+      if (item.creative || item.open) {
+        meetsRequirements = actual.length >= (requirements.minLength || 3) &&
+          count(["forward", "backward", "forwardPaint"]) >= (requirements.minMoves || 0) &&
+          count(["right", "left"]) >= (requirements.turns || 0);
+      }
+      if (requirements.required) {
+        meetsRequirements = meetsRequirements && requirements.required.every(function (type) { return actual.indexOf(type) >= 0; });
+      }
+      if (requirements.hasLoop) meetsRequirements = meetsRequirements && containsNonemptyLoop(actions);
+      if (requirements.hasShape) meetsRequirements = meetsRequirements && (actual.indexOf("heart") >= 0 || actual.indexOf("star") >= 0);
+      if (requirements.hasDrawing) meetsRequirements = meetsRequirements && (actual.indexOf("forwardPaint") >= 0 || actual.indexOf("heart") >= 0 || actual.indexOf("star") >= 0);
+      if (requirements.minCount) {
+        meetsRequirements = meetsRequirements && Object.keys(requirements.minCount).every(function (type) {
+          return count([type]) >= requirements.minCount[type];
+        });
+      }
+      const matchesSequence = !item.sequence || actual.join(",") === item.sequence.join(",");
+      if (!matchesSequence || !meetsRequirements) {
+        invalidExecutions++;
+        document.querySelector("#lesson-challenge").textContent = "Revisa el orden, la repetición o los bloques que pide el reto e inténtalo de nuevo.";
+        if (invalidExecutions >= 2) enableHint();
+        return;
+      }
+
+      const expected = program;
+      clearCourseEffects();
+      ensureCoursePaintLayer();
+      hideSuccess();
+      running = true;
+      canReset = false;
+      controls();
+      let step = 0, preparedStep = -1, stepStart = 0, stepX = positionX, stepY = positionY, stepRotation = rotation;
+      let activeLine = null, activeShape = null;
+      function characterCenterPercent() {
+        const actorBounds = character.getBoundingClientRect();
+        const stageBounds = stage.getBoundingClientRect();
+        return {
+          x: ((actorBounds.left + actorBounds.width / 2 - stageBounds.left) / stageBounds.width) * 100,
+          y: ((actorBounds.top + actorBounds.height / 2 - stageBounds.top) / stageBounds.height) * 100
+        };
+      }
+      function addDrawingShape(entry) {
+        const layer = ensureCoursePaintLayer();
+        const center = characterCenterPercent();
+        const size = Math.max(6, Math.min(35, Number(entry.size) || 18));
+        let pathData;
+        if (entry.type === "star") {
+          const points = [];
+          for (let point = 0; point < 10; point += 1) {
+            const angle = -Math.PI / 2 + Math.PI * point / 5;
+            const radius = point % 2 === 0 ? size / 2 : size * .225;
+            points.push((center.x + Math.cos(angle) * radius) + "," + (center.y + Math.sin(angle) * radius));
+          }
+          pathData = "M" + points.join(" L") + " Z";
+        } else {
+          const radius = size / 2;
+          pathData = "M " + center.x + " " + (center.y + radius * .25) +
+            " C " + (center.x - radius * 1.1) + " " + (center.y - radius * .4) + ", " + (center.x - radius * .8) + " " + (center.y - radius * 1.2) + ", " + center.x + " " + (center.y - radius * .55) +
+            " C " + (center.x + radius * .8) + " " + (center.y - radius * 1.2) + ", " + (center.x + radius * 1.1) + " " + (center.y - radius * .4) + ", " + center.x + " " + (center.y + radius * .25) + " Z";
+        }
+        const path = document.createElementNS(svgNamespace, "path");
+        path.setAttribute("d", pathData);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", "#5b5ce2");
+        path.setAttribute("stroke-width", String(entry.thickness || 4));
+        path.setAttribute("stroke-linecap", "round");
+        path.setAttribute("stroke-linejoin", "round");
+        path.setAttribute("vector-effect", "non-scaling-stroke");
+        layer.appendChild(path);
+        const length = path.getTotalLength();
+        path.style.strokeDasharray = String(length);
+        path.style.strokeDashoffset = String(length);
+        return { element: path, length: length };
+      }
+      function prepareStep(entry, now) {
+        const type = entry.type;
+        stepStart = now;
+        stepX = positionX;
+        stepY = positionY;
+        stepRotation = rotation;
+        activeLine = null;
+        activeShape = null;
+        if (courseSpeechBubble) courseSpeechBubble.remove();
+        courseSpeechBubble = null;
+        if (type === "say") {
+          const center = characterCenterPercent();
+          courseSpeechBubble = document.createElement("span");
+          courseSpeechBubble.className = "course-speech-bubble";
+          courseSpeechBubble.setAttribute("aria-live", "polite");
+          courseSpeechBubble.textContent = String(entry.message || "¡Hola!").slice(0, 120);
+          courseSpeechBubble.style.left = center.x + "%";
+          courseSpeechBubble.style.top = center.y + "%";
+          stage.appendChild(courseSpeechBubble);
+        }
+        if (type === "heart" || type === "star") activeShape = addDrawingShape(entry);
+        if (type === "forwardPaint") {
+          const layer = ensureCoursePaintLayer();
+          const center = characterCenterPercent();
+          const line = document.createElementNS(svgNamespace, "line");
+          line.setAttribute("x1", String(center.x));
+          line.setAttribute("y1", String(center.y));
+          line.setAttribute("x2", String(center.x));
+          line.setAttribute("y2", String(center.y));
+          line.setAttribute("stroke", "#5b5ce2");
+          line.setAttribute("stroke-width", String(entry.thickness || 4));
+          line.setAttribute("stroke-linecap", "round");
+          line.setAttribute("vector-effect", "non-scaling-stroke");
+          layer.appendChild(line);
+          activeLine = { element: line, start: center };
+        }
+        preparedStep = step;
+      }
+      function finish() {
+        running = false;
+        canReset = true;
+        if (courseSpeechBubble) courseSpeechBubble.remove();
+        courseSpeechBubble = null;
+        controls();
+        completeMission(calculateStars());
+        showSuccess();
+      }
+      function animate(now) {
+        if (!running) return;
+        if (step >= expected.length || expected[step].type === "stop") {
+          finish();
+          return;
+        }
+        const entry = expected[step];
+        const type = entry.type;
+        if (preparedStep !== step) prepareStep(entry, now);
+        const stepDuration = entry.duration ? entry.duration * 1000 : type === "heart" || type === "star" ? 1200 : 500;
+        const progress = Math.min(1, (now - stepStart) / stepDuration);
+        const stageStyles = getComputedStyle(stage);
+        const paddingLeft = parseFloat(stageStyles.paddingLeft) || 0;
+        const paddingRight = parseFloat(stageStyles.paddingRight) || 0;
+        const paddingTop = parseFloat(stageStyles.paddingTop) || 0;
+        const paddingBottom = parseFloat(stageStyles.paddingBottom) || 0;
+        const characterWidth = character.getBoundingClientRect().width;
+        const characterHeight = character.getBoundingClientRect().height;
+        const baseY = Math.max(0, (stage.clientHeight - characterHeight) / 2);
+        const minX = -paddingLeft;
+        const maxX = Math.max(minX, stage.clientWidth - paddingRight - characterWidth - paddingLeft);
+        const minY = -baseY;
+        const maxY = Math.max(minY, stage.clientHeight - paddingBottom - characterHeight - baseY);
+        const radians = stepRotation * Math.PI / 180;
+        const direction = type === "backward" ? -1 : 1;
+        let targetX = stepX, targetY = stepY, targetRotation = stepRotation;
+        if (type === "forward" || type === "backward" || type === "forwardPaint") {
+          targetX = Math.max(minX, Math.min(maxX, stepX + Math.cos(radians) * 110 * direction));
+          targetY = Math.max(minY, Math.min(maxY, stepY + Math.sin(radians) * 70 * direction));
+        }
+        if (type === "right") targetRotation = stepRotation + (entry.degrees || 45);
+        if (type === "left") targetRotation = stepRotation - (entry.degrees || 45);
+        positionX = stepX + (targetX - stepX) * progress;
+        positionY = stepY + (targetY - stepY) * progress;
+        rotation = stepRotation + (targetRotation - stepRotation) * progress;
+        character.style.transform = "translate(" + positionX + "px, " + positionY + "px) rotate(" + rotation + "deg)";
+        if (activeLine) {
+          const xDelta = (targetX - stepX) / stage.clientWidth * 100;
+          const yDelta = (targetY - stepY) / stage.clientHeight * 100;
+          activeLine.element.setAttribute("x2", String(activeLine.start.x + xDelta * progress));
+          activeLine.element.setAttribute("y2", String(activeLine.start.y + yDelta * progress));
+        }
+        if (activeShape) activeShape.element.style.strokeDashoffset = String(activeShape.length * (1 - progress));
+        if (progress < 1) {
+          frame = requestAnimationFrame(animate);
+          return;
+        }
+        positionX = targetX;
+        positionY = targetY;
+        rotation = targetRotation;
+        step++;
+        preparedStep = -1;
+        if (step >= expected.length) {
+          finish();
+          return;
+        }
+        frame = requestAnimationFrame(animate);
+      }
+      frame = requestAnimationFrame(animate);
+    });
+    stopButton.addEventListener("click", function () {
+      focusExecutionStage();
+      if (!running) return;
+      running = false;
+      if (frame) cancelAnimationFrame(frame);
+      if (courseSpeechBubble) courseSpeechBubble.remove();
+      courseSpeechBubble = null;
+      canReset = true;
+      controls();
+      resetInactivity();
+    });
+    restartButton.addEventListener("click", function () {
+      focusExecutionStage();
+      if (running || !canReset) return;
+      if (frame) cancelAnimationFrame(frame);
+      positionX = 0;
+      positionY = 0;
+      rotation = 0;
+      character.style.transform = "translate(0, 0) rotate(0deg)";
+      clearCourseEffects();
+      hideSuccess();
+      running = false;
+      canReset = false;
+      controls();
+      resetInactivity();
+    });
     successReplay.addEventListener("click", function () { hideSuccess(); loadMission(current); });
     successPrevious.addEventListener("click", function () { const items = moduleMissions(currentModule), position = items.indexOf(mission()); if (position > 0) { hideSuccess(); loadMission(missions.indexOf(items[position - 1])); } });
     successClose.addEventListener("click", hideSuccess);

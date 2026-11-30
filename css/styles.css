@@ -432,8 +432,11 @@ body { background: #fffaf2; }
 .challenge-start { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; padding-top: 11px; border-top: 2px dashed rgba(112, 111, 232, .25); color: #4d4b9e; font-size: 12px; }
 .challenge-start > span { display: grid; flex: 0 0 26px; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #ffe89a; font-size: 15px; }
 .lesson-stage { position: relative; display: flex; align-items: center; min-height: 170px; margin: 20px 0; overflow: hidden; padding: 18px 34px; border: 3px solid #e5e4ff; border-radius: 18px; background: linear-gradient(180deg, #fff, #f5f3ff); }
-.lesson-stage img { position: relative; z-index: 1; width: 112px; height: 100px; object-fit: contain; transition: none; }
-.lesson-target { position: absolute; top: 18px; right: 24px; color: var(--purple); font-size: 12px; font-weight: 800; }
+.lesson-stage .lesson-scene-art { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; pointer-events: none; }
+.lesson-stage img { position: relative; z-index: 2; width: 112px; height: 100px; object-fit: contain; transition: none; }
+.lesson-paint-layer { position: absolute; z-index: 1; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); overflow: visible; pointer-events: none; }
+.course-speech-bubble { position: absolute; z-index: 3; max-width: min(230px, 60%); padding: 9px 13px; border: 2px solid #d8d6ff; border-radius: 16px 16px 16px 4px; color: #3b3a91; background: #fff; box-shadow: 0 5px 16px rgba(34, 50, 84, .16); font-size: 12px; font-weight: 800; overflow-wrap: anywhere; transform: translate(-15%, -130%); }
+.lesson-target { position: absolute; z-index: 3; top: 18px; right: 24px; color: var(--purple); font-size: 12px; font-weight: 800; }
 .lesson-success-scrim { position: fixed; z-index: 1090; inset: 0; display: none; background: rgba(18, 24, 58, .78); pointer-events: none; }
 .lesson-success-scrim.is-visible { display: block; pointer-events: auto; animation: success-scrim-in .35s ease-out both; }
 .lesson-success { position: absolute; z-index: 3; inset: 0; display: grid; place-content: center; justify-items: center; overflow: hidden; color: var(--ink); background: radial-gradient(circle at center, rgba(255, 255, 255, .97) 0 21%, rgba(255, 237, 162, .93) 22%, rgba(255, 255, 255, .88) 52%, rgba(112, 111, 232, .7) 100%); opacity: 0; pointer-events: none; transform: scale(.8); }
@@ -627,10 +630,22 @@ body { background: #fffaf2; }
 .lesson-drop-zone.is-over { border-color: #f06b9c; background: #fff1f7; }
 .lesson-drop-zone .empty-program { width: 100%; height: 112px; }
 .lesson-drop-zone .program-block { animation: block-pop .22s ease-out; cursor: grab; }
+.lesson-drop-zone .program-block.block-loop { flex-wrap: wrap; min-width: min(270px, 100%); background: #44b991; }
+.course-loop-children { display: flex; flex: 0 0 100%; flex-wrap: wrap; gap: 6px; min-height: 30px; padding: 8px; border: 1px dashed rgba(255, 255, 255, .75); border-radius: 9px; background: rgba(15, 74, 58, .16); }
+.course-loop-children > small { align-self: center; font-size: 10px; }
+.course-loop-child { display: inline-flex; align-items: center; gap: 5px; padding: 5px 7px; border-radius: 7px; color: var(--ink); background: #fff; font-size: 10px; }
+.course-loop-child > span { font-size: 15px; }
+.course-loop-child > strong { font-size: 10px; }
+.course-loop-child button { padding: 1px 3px; border: 0; border-radius: 4px; color: var(--purple); background: #f0efff; cursor: pointer; font-size: 12px; font-weight: 900; }
+.course-loop-child button:disabled { opacity: .35; cursor: not-allowed; }
+.lesson-drop-zone .program-block.block-paint { background: #ff9a61; }
+.lesson-drop-zone .program-block.block-programmed { background: #9c78e5; }
+.lesson-drop-zone .program-block.block-control { background: #ed9b42; }
 .lesson-drop-zone .program-block.is-selected { outline: 3px solid #f06b9c; outline-offset: 3px; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(240, 107, 156, .24); }
 .lesson-drop-zone .program-block.is-dragging { opacity: .45; }
 .lesson-drop-zone .program-block label { display: inline-flex; align-items: center; gap: 4px; font-size: 9px; }
 .lesson-drop-zone .program-block input { width: 42px; padding: 3px; border: 0; border-radius: 4px; font-size: 10px; }
+.lesson-drop-zone .program-block input.course-message-parameter { width: min(140px, 30vw); }
 .lesson-drop-zone .program-block > strong { min-width: 65px; }
 .lesson-workspace { min-height: auto; }
 .robot-face { border: 0; border-radius: 0; background: transparent; box-shadow: none; }

@@ -42,8 +42,11 @@ Habilidades que debe desarrollar el usuario:
 3. ESTRUCTURA EDUCATIVA PROPUESTA
 ----------------------------------
 
-El curso tendra 6 modulos y aproximadamente 25 a 30 misiones. La cantidad
-final podra ajustarse despues de probar la dificultad y duracion con usuarios.
+El curso tiene 8 modulos con cinco misiones cada uno (40 misiones en total).
+La progresion parte de instrucciones concretas y avanza hacia la creacion de
+proyectos propios.
+Los escenarios usan ilustraciones SVG originales y reutilizables de la selva,
+las flores, las huellas y el rio con puente.
 
 MODULO 1 - Fundamentos del movimiento
 Nivel: Introductorio.
@@ -57,25 +60,36 @@ Enfoque: combinar instrucciones, ordenar secuencias y controlar pausas.
 Conceptos: rutas, giros, esperas, ritmo y soluciones eficientes.
 Cantidad sugerida: 5 misiones.
 
-MODULO 3 - Repeticiones
-Conceptos: bloque Repetir, patrones, reduccion de bloques y optimizacion.
+MODULO 3 - Patrones y repeticiones
+Conceptos: bloque Repetir con acciones anidadas, patrones y eficiencia.
 Cantidad sugerida: 5 misiones.
 
 MODULO 4 - Dibujar con codigo
-Conceptos: desplazamiento con trazo, figuras, giros y creacion visual.
+Conceptos: trazos durante el movimiento, giros y figuras prediseñadas.
 Cantidad sugerida: 5 misiones.
 
-MODULO 5 - Historias y eventos
-Conceptos: mensajes, esperas, movimiento, escenas y pequenas historias.
+MODULO 5 - Historias y mensajes
+Conceptos: mensajes editables, esperas, movimiento y escenas.
 Cantidad sugerida: 5 misiones.
 
-MODULO 6 - Proyecto final
-Etapas: elegir una idea, planificar, programar, agregar elementos creativos,
-probar, corregir y presentar una aventura propia.
-Cantidad sugerida: 5 a 7 actividades o misiones.
+MODULO 6 - Detectives de errores
+Conceptos: ejecutar, observar, formular una hipotesis y corregir el programa.
+Cantidad sugerida: 5 misiones.
+
+MODULO 7 - Rutas y decisiones
+Conceptos: planear y comparar caminos alternativos con los bloques disponibles.
+Nota: el laboratorio todavia no implementa bloques condicionales Si/Entonces.
+Cantidad sugerida: 5 misiones.
+
+MODULO 8 - Proyecto final: una aventura propia
+Etapas: elegir una idea, planificar, combinar bloques, probar, corregir y
+presentar una creacion propia.
+Cantidad sugerida: 5 misiones.
 
 Estado actual de implementacion:
-- Modulo 1 y Modulo 2 ya cuentan con cinco misiones cada uno.
+- Los ocho modulos cuentan con cinco misiones cada uno.
+- La simulacion del curso admite movimiento, pausas, bloques Repetir, trazos,
+  figuras, mensajes y Detener.
 - Se incluyen misiones guiadas, de comprension, correccion de errores,
   creativas y retos abiertos.
 - Las misiones de error comienzan con un programa incorrecto que el usuario
@@ -102,7 +116,8 @@ Misiones de depuracion:
 
 Retos abiertos:
 - Permiten diferentes soluciones correctas.
-- Evalua requisitos, no una unica secuencia.
+- Evalua requisitos, no una unica secuencia. El modulo 7 trabaja la eleccion de rutas, no condicionales
+de codigo, hasta que el laboratorio incorpore bloques Si/Entonces.
 - Se enfocan en creatividad, historias, dibujos y proyectos.
 
 

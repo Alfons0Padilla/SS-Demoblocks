@@ -14,12 +14,12 @@
   <path fill="#a5d9ad" d="M0 120q131-61 270 0t260 0q143-58 270 0v100H0z"/>
   <path fill="#71bd82" d="M0 155q147-50 285 0t275-2q126-39 240 0v67H0z"/>
   <path fill="url(#path)" d="M30 220q123-84 241-62t215 2q141-26 285 26v34z"/>
-  <path fill="none" stroke="#f7edc9" stroke-width="7" stroke-linecap="round" d="M83 220q70-49 140-49t207-17"/>
+  <path fill="none" stroke="#f7edc9" stroke-width="7" stroke-linecap="round" d="M83 220q70-49 140-49t277-17"/>
   <g fill="#438e68">
     <path d="M40 166V71h13v95zm-22-81q29-39 58 0-30 15-58 0zm-7 35q31-38 65 0-32 16-65 0z"/>
     <path d="M733 162V64h13v98zm-22-86q29-38 58 0-30 15-58 0zm-7 35q31-37 65 0-32 16-65 0z"/>
   </g>
-  <g transform="translate(430 154)">
+  <g transform="translate(500 154)">
     <path d="M0 12v45" stroke="#32865c" stroke-width="6" stroke-linecap="round"/>
     <path d="M0 39q-20-17-30-3 15 19 30 9m0 1q20-18 31-4Q17 61 0 52" fill="#69b96f"/>
     <g fill="#f480a1">

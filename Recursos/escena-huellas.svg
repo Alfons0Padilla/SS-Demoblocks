@@ -9,25 +9,25 @@
   <path fill="#addbb0" d="M0 116q133-50 269 0t260 0q139-56 271 0v104H0z"/>
   <path fill="#74bf82" d="M0 151q161-41 296 1t255-1q124-36 249 0v69H0z"/>
   <path fill="#e9d8a0" d="M0 220q125-59 233-47t208-12q153-31 359 15v44z"/>
-  <path fill="none" stroke="#f9edc9" stroke-width="7" stroke-linecap="round" d="M46 220q110-41 198-50t167 7q115 23 207-29t146-35"/>
+  <path fill="none" stroke="#f9edc9" stroke-width="7" stroke-linecap="round" d="M170 190h110l78-50h220"/>
   <g fill="#438d69">
     <path d="M35 158V70h13v88zm-22-76q28-37 56 0-29 14-56 0zm-5 34q29-36 61 0-31 15-61 0z"/>
     <path d="M748 156V63h13v93zm-23-80q30-40 60 0-31 15-60 0zm-7 34q31-37 65 0-32 16-65 0z"/>
   </g>
   <g fill="#8b654e">
-    <g transform="translate(200 165) rotate(-35)">
+    <g transform="translate(240 183) rotate(-35)">
       <ellipse cx="0" cy="7" rx="7" ry="11"/>
       <circle cx="-8" cy="-7" r="3"/><circle cx="-2" cy="-11" r="3"/><circle cx="5" cy="-10" r="3"/><circle cx="10" cy="-5" r="3"/>
     </g>
-    <g transform="translate(304 149) rotate(25)">
+    <g transform="translate(344 142) rotate(25)">
       <ellipse cx="0" cy="7" rx="7" ry="11"/>
       <circle cx="-8" cy="-7" r="3"/><circle cx="-2" cy="-11" r="3"/><circle cx="5" cy="-10" r="3"/><circle cx="10" cy="-5" r="3"/>
     </g>
-    <g transform="translate(414 166) rotate(-25)">
+    <g transform="translate(454 133) rotate(-25)">
       <ellipse cx="0" cy="7" rx="7" ry="11"/>
       <circle cx="-8" cy="-7" r="3"/><circle cx="-2" cy="-11" r="3"/><circle cx="5" cy="-10" r="3"/><circle cx="10" cy="-5" r="3"/>
     </g>
-    <g transform="translate(528 141) rotate(30)">
+    <g transform="translate(568 133) rotate(30)">
       <ellipse cx="0" cy="7" rx="7" ry="11"/>
       <circle cx="-8" cy="-7" r="3"/><circle cx="-2" cy="-11" r="3"/><circle cx="5" cy="-10" r="3"/><circle cx="10" cy="-5" r="3"/>
     </g>

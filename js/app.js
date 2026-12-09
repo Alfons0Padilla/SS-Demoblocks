@@ -251,7 +251,6 @@
       "La prueba final": "Ordena seis acciones: Avanzar, Girar izquierda, Avanzar, Esperar, Avanzar y Decir. El personaje debe llegar al reloj antes de dar el aviso.",
       "Presenta tu aventura": "Crea un proyecto con al menos 8 acciones, 3 movimientos, Repetir, un dibujo, Decir y Esperar. Elige tu propio orden, pruébalo y cuéntanos qué hace."
     };
-    const COURSE_TEST_MODE = true;
     const MISSION_MESSAGES_ENABLED = true;
     if (!picker || !dropZone || !executeButton) return;
     let current = 0, currentModule = 1, actions = [], running = false, canReset = false, hasExecuted = false, frame = null, started = 0, duration = 0, guideIndex = 0, positionX = 0, positionY = 0, rotation = 0, invalidExecutions = 0, successTimer = null, selectedProgramIndex = null, selectedProgramLoop = null, coursePaintLayer = null, courseSpeechBubble = null, stageExecutionPending = false, programSaveError = null;
@@ -609,7 +608,7 @@
       if (successScoreDetails) successScoreDetails.textContent = "Usaste " + blockCount + " bloque" + (blockCount === 1 ? "" : "s") + " y realizaste " + attempts + " intento" + (attempts === 1 ? "" : "s") + ". " + ending;
     }
     function completeMission(stars) { if (completed.indexOf(current) < 0) completed.push(current); const previousStars = Number(progress.missionStars[current]) || 0; progress.missionStars[current] = Math.max(previousStars, stars); progress.stars = totalStars(); renderScore(progress.missionStars[current]); saveProgress(); closeGuide(); renderMissionList(); renderModules(); updateMissionNavigation(); updateProgressDisplay(); }
-    function isMissionUnlocked(index) { if (COURSE_TEST_MODE) return true; const item = missions[index]; const moduleIndex = moduleMissions(item.module).indexOf(item); return moduleIndex === 0 || completed.indexOf(missions.indexOf(moduleMissions(item.module)[moduleIndex - 1])) >= 0; }
+    function isMissionUnlocked(index) { if (index < 0 || index >= missions.length) return false; for (let previous = 0; previous < index; previous++) if (completed.indexOf(previous) < 0) return false; return true; }
     function updateMissionNavigation() { if (!previousMissionButton || !nextMissionButton || !missionNavigationStatus) return; const moduleItems = moduleMissions(currentModule); const modulePosition = moduleItems.indexOf(mission()); const previous = modulePosition > 0 ? missions.indexOf(moduleItems[modulePosition - 1]) : -1; const next = modulePosition < moduleItems.length - 1 ? missions.indexOf(moduleItems[modulePosition + 1]) : -1; previousMissionButton.disabled = previous < 0; nextMissionButton.disabled = next < 0 || !isMissionUnlocked(next); missionNavigationStatus.textContent = "Misión " + (modulePosition + 1) + " de " + moduleItems.length; previousMissionButton.setAttribute("aria-label", previous >= 0 ? "Ir a " + moduleItems[modulePosition - 1].name : "No hay misión anterior"); nextMissionButton.setAttribute("aria-label", next >= 0 ? "Ir a " + moduleItems[modulePosition + 1].name : "No hay misión siguiente"); }
     function renderModules() {
       const list = document.querySelector("#module-list");
@@ -617,17 +616,18 @@
       list.innerHTML = "";
       Object.keys(moduleInfo).map(Number).forEach(function (module) {
         const info = moduleInfo[module];
-        const unlocked = COURSE_TEST_MODE || module === 1 || moduleComplete(module - 1);
+        const firstMission = missions.findIndex(function (item) { return item.module === module; });
+        const unlocked = firstMission >= 0 && isMissionUnlocked(firstMission);
         const button = document.createElement("button");
         button.type = "button";
         button.className = "module-item " + (module === currentModule ? "is-current " : "") + (!unlocked ? "is-locked" : "");
         button.disabled = !unlocked;
-        button.innerHTML = "<span>" + module + "</span><div><strong>" + info.name + "</strong><small class=\"module-level\">" + info.level + "</small><small>" + info.focus + "</small><small>" + (moduleComplete(module) ? "Completado" : unlocked ? "Disponible" : "Bloqueado") + "</small></div><b>" + (unlocked ? "›" : "🔒") + "</b>";
+        button.innerHTML = "<span>" + module + "</span><div><strong>" + info.name + "</strong><small class=\"module-level\">" + info.level + "</small><small>" + info.focus + "</small><small>" + (!unlocked ? "Bloqueado" : moduleComplete(module) ? "Completado" : "Disponible") + "</small></div><b>" + (unlocked ? "›" : "🔒") + "</b>";
         button.addEventListener("click", function () { if (unlocked) loadModule(module); });
         list.appendChild(button);
       });
     }
-    function renderMissionList() { const list = document.querySelector("#mission-list"); list.innerHTML = ""; missions.forEach(function (item, index) { if (item.module !== currentModule) return; const moduleIndex = moduleMissions(currentModule).indexOf(item); const unlocked = COURSE_TEST_MODE || moduleIndex === 0 || completed.indexOf(missions.indexOf(moduleMissions(currentModule)[moduleIndex - 1])) >= 0; const earnedStars = Number(progress.missionStars[index]) || 0; const status = completed.indexOf(index) >= 0 ? "Completada · " + "★".repeat(earnedStars) + "☆".repeat(5 - earnedStars) : unlocked ? "Disponible · hasta 5 estrellas" : "Bloqueada"; const el = document.createElement("button"); el.type = "button"; el.className = "lesson-item " + (index === current ? "is-current " : "") + (!unlocked ? "is-locked" : ""); el.disabled = !unlocked; el.innerHTML = "<span>" + (moduleIndex + 1) + "</span><div><strong>" + item.name + "</strong><small>" + status + "</small></div><b>" + (unlocked ? "›" : "🔒") + "</b>"; el.addEventListener("click", function () { if (unlocked) loadMission(index); }); list.appendChild(el); }); }
+    function renderMissionList() { const list = document.querySelector("#mission-list"); list.innerHTML = ""; missions.forEach(function (item, index) { if (item.module !== currentModule) return; const moduleIndex = moduleMissions(currentModule).indexOf(item); const unlocked = isMissionUnlocked(index); const earnedStars = Number(progress.missionStars[index]) || 0; const status = !unlocked ? "Bloqueada" : completed.indexOf(index) >= 0 ? "Completada · " + "★".repeat(earnedStars) + "☆".repeat(5 - earnedStars) : "Disponible · hasta 5 estrellas"; const el = document.createElement("button"); el.type = "button"; el.className = "lesson-item " + (index === current ? "is-current " : "") + (!unlocked ? "is-locked" : ""); el.disabled = !unlocked; el.innerHTML = "<span>" + (moduleIndex + 1) + "</span><div><strong>" + item.name + "</strong><small>" + status + "</small></div><b>" + (unlocked ? "›" : "🔒") + "</b>"; el.addEventListener("click", function () { if (unlocked) loadMission(index); }); list.appendChild(el); }); }
     function loadModule(module) {
       currentModule = module;
       progress.lastModule = module;

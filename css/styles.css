@@ -2277,13 +2277,6 @@ html.lesson-tour-active body {
   background: linear-gradient(145deg, #2e927f, #1d6256);
   box-shadow: 0 6px 0 #174c43, 0 10px 18px rgba(29, 95, 80, .2);
 }
-.site-redesign .education-header-logo {
-  display: block;
-  width: clamp(72px, 10vw, 120px);
-  max-height: 38px;
-  margin-left: 4px;
-  object-fit: contain;
-}
 .site-redesign .nav-link.is-active { color: var(--chiapas-jungle); background: #e4f3e9; }
 .site-redesign .nav-link:hover { color: var(--chiapas-jungle); background: #eef8ef; }
 .site-redesign .header-cta,
@@ -2443,13 +2436,11 @@ html.lesson-tour-active body {
 
 @media (max-width: 760px) {
   .site-redesign .region-badge { order: 4; width: 100%; justify-content: center; margin: 2px 0 8px; }
-  .site-redesign .education-header-logo { width: clamp(68px, 18vw, 100px); max-height: 30px; }
   .chiapas-banner { align-items: flex-start; }
   .chiapas-banner-art { align-self: center; font-size: 16px; letter-spacing: 3px; }
   .site-redesign main::before { right: 0; width: 64px; }
 }
 @media (max-width: 460px) {
-  .site-redesign .education-header-logo { width: 68px; }
   .chiapas-banner { padding: 10px 12px; }
   .chiapas-banner-icon { width: 32px; height: 32px; font-size: 17px; }
   .chiapas-banner strong { font-size: 12px; }
